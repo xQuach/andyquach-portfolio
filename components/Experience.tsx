@@ -1,3 +1,7 @@
+"use client";
+
+import AnimatedSection from "./AnimatedSection";
+
 const experiences = [
   {
     company: "Kraken Digital Asset Exchange",
@@ -39,42 +43,45 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 px-6 bg-cream">
+    <section id="experience" className="py-20 px-6 bg-cream" aria-labelledby="experience-heading">
       <div className="max-w-5xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-16 text-center text-darkBrown">
-          Experience
-        </h2>
+        <AnimatedSection>
+          <h2 id="experience-heading" className="text-4xl md:text-5xl font-serif font-bold mb-16 text-center text-darkBrown">
+            Experience
+          </h2>
+        </AnimatedSection>
 
         <div className="space-y-12">
           {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-lg p-8 shadow-sm border border-warmGray/10 hover:shadow-md transition-shadow"
-            >
-              {/* Header */}
-              <div className="mb-6">
-                <h3 className="text-2xl font-serif font-bold text-darkBrown mb-2">
-                  {exp.role}
-                </h3>
-                <div className="flex flex-wrap gap-4 text-warmGray">
-                  <p className="font-medium">{exp.company}</p>
-                  <span className="text-warmGray/40">|</span>
-                  <p>{exp.period}</p>
-                  <span className="text-warmGray/40">|</span>
-                  <p>{exp.location}</p>
-                </div>
-              </div>
+            <AnimatedSection key={index} delay={index * 150}>
+              <article
+                className="bg-white rounded-lg p-8 shadow-sm border border-warmGray/10 hover:shadow-lg hover:border-terracotta/20 hover:-translate-y-1 transition-all duration-300"
+              >
+                {/* Header */}
+                <header className="mb-6">
+                  <h3 className="text-2xl font-serif font-bold text-darkBrown mb-2">
+                    {exp.role}
+                  </h3>
+                  <div className="flex flex-wrap gap-4 text-warmGray">
+                    <p className="font-medium">{exp.company}</p>
+                    <span className="text-warmGray/40" aria-hidden="true">|</span>
+                    <p><time>{exp.period}</time></p>
+                    <span className="text-warmGray/40" aria-hidden="true">|</span>
+                    <p>{exp.location}</p>
+                  </div>
+                </header>
 
-              {/* Achievements */}
-              <ul className="space-y-3">
-                {exp.achievements.map((achievement, i) => (
-                  <li key={i} className="flex items-start text-warmGray">
-                    <span className="text-terracotta mr-3 mt-1">•</span>
-                    <span className="leading-relaxed">{achievement}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                {/* Achievements */}
+                <ul className="space-y-3" role="list" aria-label={`Achievements at ${exp.company}`}>
+                  {exp.achievements.map((achievement, i) => (
+                    <li key={i} className="flex items-start text-warmGray">
+                      <span className="text-terracotta mr-3 mt-1" aria-hidden="true">•</span>
+                      <span className="leading-relaxed">{achievement}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </AnimatedSection>
           ))}
         </div>
       </div>
