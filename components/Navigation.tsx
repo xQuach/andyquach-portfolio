@@ -45,15 +45,7 @@ export default function Navigation() {
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="max-w-5xl mx-auto px-6 flex items-center justify-between">
-        <a
-          href="#"
-          className="font-serif font-bold text-xl text-darkBrown hover:text-terracotta transition-colors"
-          aria-label="Go to top"
-        >
-          AQ
-        </a>
-
+      <div className="max-w-5xl mx-auto px-6 flex items-center justify-center">
         <ul className="flex items-center gap-1 md:gap-2">
           {navLinks.map((link) => (
             <li key={link.href}>
