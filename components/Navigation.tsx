@@ -17,9 +17,8 @@ export default function Navigation() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      // Determine active section
       const sections = navLinks.map((link) => link.href.substring(1));
-      for (const section of sections.reverse()) {
+      for (const section of [...sections].reverse()) {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -37,9 +36,9 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-cream/95 backdrop-blur-sm shadow-sm py-3"
+          ? "bg-dark/80 backdrop-blur-xl border-b border-white/[0.06] py-3"
           : "bg-transparent py-6"
       }`}
       role="navigation"
@@ -47,23 +46,27 @@ export default function Navigation() {
     >
       <div className="max-w-5xl mx-auto px-6 flex items-center justify-center">
         <ul className="flex items-center gap-1 md:gap-2">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={`px-3 py-2 rounded-lg text-sm md:text-base font-medium transition-colors ${
-                  activeSection === link.href.substring(1)
-                    ? "text-terracotta bg-terracotta/10"
-                    : "text-warmGray hover:text-darkBrown hover:bg-warmGray/5"
-                }`}
-                aria-current={
-                  activeSection === link.href.substring(1) ? "page" : undefined
-                }
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.href.substring(1);
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`relative px-4 py-2 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
+                    isActive
+                      ? "text-white"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {isActive && (
+                    <span className="absolute inset-0 rounded-full bg-gradient-accent opacity-20" />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </nav>
