@@ -38,7 +38,7 @@ export default function Navigation() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-dark/80 backdrop-blur-xl border-b border-white/[0.06] py-3"
+          ? "bg-white/90 backdrop-blur-lg border-b border-border py-3 shadow-soft"
           : "bg-transparent py-6"
       }`}
       role="navigation"
@@ -54,15 +54,12 @@ export default function Navigation() {
                   href={link.href}
                   className={`relative px-4 py-2 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
                     isActive
-                      ? "text-white"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "text-accent bg-accent/8"
+                      : "text-text-secondary hover:text-primary"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  {isActive && (
-                    <span className="absolute inset-0 rounded-full bg-gradient-accent opacity-20" />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
+                  {link.label}
                 </a>
               </li>
             );

@@ -47,12 +47,12 @@ const experiences = [
 export default function Experience() {
   return (
     <section id="experience" className="section-padding relative" aria-labelledby="experience-heading">
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="max-w-5xl mx-auto">
         <AnimatedSection>
-          <h2 id="experience-heading" className="text-4xl md:text-5xl font-bold mb-4 text-center tracking-tight">
-            <span className="gradient-text">Experience</span>
+          <h2 id="experience-heading" className="text-4xl md:text-5xl font-bold mb-4 text-center tracking-tight text-primary">
+            Experience
           </h2>
-          <div className="w-16 h-1 bg-gradient-accent mx-auto rounded-full mb-20" />
+          <div className="w-16 h-1 bg-accent mx-auto rounded-full mb-20" />
         </AnimatedSection>
 
         {/* Timeline */}
@@ -66,27 +66,27 @@ export default function Experience() {
                 <div className="relative md:pl-14">
                   {/* Timeline dot */}
                   <div className="hidden md:block absolute left-[14px] top-8">
-                    <div className={`timeline-dot ${exp.current ? "shadow-glow" : ""}`} />
+                    <div className="timeline-dot" />
                   </div>
 
-                  <article className="glass-card glass-card-hover p-8">
+                  <article className="card card-hover p-8">
                     {/* Header */}
                     <header className="mb-6">
                       <div className="flex flex-wrap items-center gap-3 mb-2">
-                        <h3 className="text-xl md:text-2xl font-bold text-white">
+                        <h3 className="text-xl md:text-2xl font-bold text-primary">
                           {exp.role}
                         </h3>
                         {exp.current && (
-                          <span className="px-3 py-0.5 text-xs font-semibold rounded-full bg-accent/20 text-accent-light border border-accent/30">
+                          <span className="px-3 py-0.5 text-xs font-semibold rounded-full bg-accent/10 text-accent border border-accent/20">
                             Current
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-400">
-                        <p className="font-medium text-slate-300">{exp.company}</p>
-                        <span className="text-white/20" aria-hidden="true">|</span>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-muted">
+                        <p className="font-medium text-text-secondary">{exp.company}</p>
+                        <span className="text-border" aria-hidden="true">|</span>
                         <p><time>{exp.period}</time></p>
-                        <span className="text-white/20" aria-hidden="true">|</span>
+                        <span className="text-border" aria-hidden="true">|</span>
                         <p>{exp.location}</p>
                       </div>
                     </header>
@@ -94,8 +94,8 @@ export default function Experience() {
                     {/* Achievements */}
                     <ul className="space-y-3" role="list" aria-label={`Achievements at ${exp.company}`}>
                       {exp.achievements.map((achievement, i) => (
-                        <li key={i} className="flex items-start text-slate-300 group">
-                          <span className="mt-2 mr-3 w-1.5 h-1.5 rounded-full bg-cyan shrink-0 group-hover:shadow-glow-cyan transition-shadow" aria-hidden="true" />
+                        <li key={i} className="flex items-start text-text-secondary">
+                          <span className="mt-2 mr-3 w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0" aria-hidden="true" />
                           <span className="leading-relaxed">{achievement}</span>
                         </li>
                       ))}
