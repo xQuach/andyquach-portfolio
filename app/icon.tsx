@@ -12,7 +12,7 @@ export default function Icon() {
       <div
         style={{
           fontSize: 18,
-          background: "linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%)",
+          background: "#2563EB",
           width: "100%",
           height: "100%",
           display: "flex",

@@ -8,25 +8,21 @@
   }
 
   body {
-    @apply bg-dark text-slate-100;
+    @apply bg-white text-text-primary;
   }
 
   ::selection {
-    @apply bg-accent/30 text-white;
+    @apply bg-accent/15 text-accent-dark;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+  .card {
+    @apply bg-white border border-border rounded-2xl shadow-card;
   }
 
-  .glass-card-hover {
-    @apply hover:bg-white/[0.06] hover:border-accent/30 hover:shadow-glow transition-all duration-500;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-accent bg-clip-text text-transparent;
+  .card-hover {
+    @apply hover:shadow-card-hover hover:border-border hover:-translate-y-0.5 transition-all duration-300;
   }
 
   .section-padding {
@@ -37,9 +33,9 @@
 /* Scroll reveal animations */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .animate-on-scroll.is-visible {
@@ -47,25 +43,13 @@
   transform: translateY(0);
 }
 
-/* Ambient background glow effects */
-.ambient-glow {
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.07;
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* Timeline styles */
 .timeline-line {
-  @apply absolute left-[19px] top-0 bottom-0 w-px bg-gradient-to-b from-accent/50 via-cyan/30 to-transparent;
+  @apply absolute left-[19px] top-0 bottom-0 w-px bg-gradient-to-b from-accent/40 via-border to-transparent;
 }
 
 .timeline-dot {
-  @apply relative z-10 w-[10px] h-[10px] rounded-full bg-accent ring-4 ring-dark-surface;
+  @apply relative z-10 w-[10px] h-[10px] rounded-full bg-accent ring-4 ring-white;
 }
 
 @layer utilities {

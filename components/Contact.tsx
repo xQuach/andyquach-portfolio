@@ -48,13 +48,13 @@ const socialLinks = [
 export default function Contact() {
   return (
     <section id="contact" className="section-padding relative" aria-labelledby="contact-heading">
-      <div className="max-w-4xl mx-auto text-center relative z-10">
+      <div className="max-w-4xl mx-auto text-center">
         <AnimatedSection>
-          <h2 id="contact-heading" className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-            <span className="gradient-text">Get in Touch</span>
+          <h2 id="contact-heading" className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-primary">
+            Get in Touch
           </h2>
-          <div className="w-16 h-1 bg-gradient-accent mx-auto rounded-full mb-6" />
-          <p className="text-slate-400 text-lg mb-12">
+          <div className="w-16 h-1 bg-accent mx-auto rounded-full mb-6" />
+          <p className="text-text-muted text-lg mb-12">
             Always happy to connect and discuss new opportunities.
           </p>
         </AnimatedSection>
@@ -68,13 +68,13 @@ export default function Contact() {
                 href={link.href}
                 target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="group flex flex-col items-center gap-2 p-5 rounded-2xl border border-white/[0.08] bg-white/[0.02] hover:border-accent/30 hover:bg-accent/5 hover:shadow-glow hover:-translate-y-1 transition-all duration-300"
+                className="group flex flex-col items-center gap-2 p-5 rounded-2xl border border-border bg-white hover:border-accent/30 hover:bg-accent/5 hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300"
                 aria-label={link.label}
               >
-                <span className="text-slate-400 group-hover:text-accent-light transition-colors">
+                <span className="text-text-muted group-hover:text-accent transition-colors">
                   {link.icon}
                 </span>
-                <span className="text-sm font-medium text-slate-400 group-hover:text-slate-200 transition-colors">
+                <span className="text-sm font-medium text-text-secondary group-hover:text-primary transition-colors">
                   {link.label}
                 </span>
               </a>
@@ -84,8 +84,8 @@ export default function Contact() {
 
         {/* Footer */}
         <AnimatedSection delay={150}>
-          <footer className="pt-12 border-t border-white/[0.06]">
-            <p className="text-slate-500 text-sm">
+          <footer className="pt-12 border-t border-border">
+            <p className="text-text-muted text-sm">
               &copy; {new Date().getFullYear()} Andy Quach. All rights reserved.
             </p>
           </footer>

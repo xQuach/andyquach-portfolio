@@ -51,28 +51,23 @@ export default function Hero() {
 
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center px-6 py-20 pt-28 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center px-6 py-20 pt-28"
       aria-labelledby="hero-heading"
     >
-      {/* Background ambient glows */}
-      <div className="ambient-glow bg-accent top-1/4 -left-48" />
-      <div className="ambient-glow bg-cyan top-1/3 -right-48" />
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
+      <div className="max-w-4xl mx-auto text-center">
         {/* Profile Image */}
         <div
           className={`mb-8 transition-all duration-700 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <div className="relative w-40 h-40 mx-auto group">
-            <div className="absolute -inset-1 bg-gradient-accent rounded-full opacity-50 group-hover:opacity-75 blur-sm transition-opacity duration-500" />
-            <div className="relative w-40 h-40 rounded-full overflow-hidden ring-2 ring-white/10">
+          <div className="relative w-36 h-36 mx-auto">
+            <div className="w-36 h-36 rounded-full overflow-hidden ring-4 ring-surface-muted shadow-card-hover">
               <Image
                 src="/headshot.png"
                 alt="Professional headshot of Andy Quach"
-                width={160}
-                height={160}
+                width={144}
+                height={144}
                 className="object-cover"
                 priority
               />
@@ -83,17 +78,16 @@ export default function Hero() {
         {/* Name */}
         <h1
           id="hero-heading"
-          className={`text-5xl md:text-7xl font-bold mb-6 tracking-tight transition-all duration-700 delay-100 ${
+          className={`text-5xl md:text-7xl font-bold mb-6 tracking-tight text-primary transition-all duration-700 delay-100 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="text-slate-100">Andy </span>
-          <span className="gradient-text">Quach</span>
+          Andy Quach
         </h1>
 
         {/* Title */}
         <h2
-          className={`text-2xl md:text-3xl font-light text-slate-300 mb-8 transition-all duration-700 delay-200 ${
+          className={`text-2xl md:text-3xl font-light text-text-secondary mb-8 transition-all duration-700 delay-200 ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
@@ -109,7 +103,7 @@ export default function Hero() {
           {["Commercial Strategy", "Product Leadership", "FinTech", "Crypto"].map((tag) => (
             <span
               key={tag}
-              className="px-4 py-1.5 text-sm font-medium rounded-full bg-white/[0.05] border border-white/[0.08] text-slate-300"
+              className="px-4 py-1.5 text-sm font-medium rounded-full bg-surface-subtle border border-border text-text-secondary"
             >
               {tag}
             </span>
@@ -118,7 +112,7 @@ export default function Hero() {
 
         {/* Tagline */}
         <p
-          className={`text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-12 leading-relaxed transition-all duration-700 delay-[400ms] ${
+          className={`text-lg md:text-xl text-text-muted max-w-3xl mx-auto mb-12 leading-relaxed transition-all duration-700 delay-[400ms] ${
             isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
@@ -140,7 +134,7 @@ export default function Hero() {
               href={link.href}
               target={link.href.startsWith("mailto:") ? undefined : "_blank"}
               rel={link.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-              className="p-3 rounded-full border border-white/[0.08] text-slate-400 hover:text-white hover:border-accent/50 hover:bg-accent/10 hover:shadow-glow hover:-translate-y-1 transition-all duration-300"
+              className="p-3 rounded-full border border-border text-text-muted hover:text-accent hover:border-accent/40 hover:bg-accent/5 hover:-translate-y-0.5 transition-all duration-300"
               aria-label={link.label}
             >
               {link.icon}
