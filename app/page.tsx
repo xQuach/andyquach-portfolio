@@ -122,7 +122,7 @@ export default function Home() {
         <div className="contact-inner">
           <div className="contact-copy">
             <h2>Get in touch</h2>
-            <p>Building something at the edge of payments, crypto, or lending? I read everything.</p>
+            <p>Building something at the edge of payments, crypto, or stablecoins? I read everything.</p>
           </div>
           <div className="actions">
             <a className="pill" href={BOOKING} target="_blank" rel="noopener">
