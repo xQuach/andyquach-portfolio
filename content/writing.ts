@@ -1,4 +1,4 @@
-export const SUBSTACK_URL = "https://awquach.substack.com";
+export const SUBSTACK_URL = "https://andyquach.substack.com";
 
 export type Post = {
   title: string;
