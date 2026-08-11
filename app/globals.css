@@ -793,6 +793,18 @@
     font-size: 0.9rem;
     color: var(--accent);
   }
+  .form-status.is-error {
+    color: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    .form-status.is-error {
+      color: #f2b8b5;
+    }
+  }
+  .pill:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
 
   /* ---- footer ---- */
   .colophon {

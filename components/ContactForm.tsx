@@ -3,13 +3,19 @@
 import { useState } from "react";
 
 /**
- * No backend: composes a pre-filled email. Swap the submit handler for a
- * Formspree (or equivalent) POST when an endpoint exists.
+ * Posts to Formspree, falling back to composing a pre-filled email if the
+ * endpoint is ever cleared. The endpoint is not a secret: it ships in the
+ * client bundle by design, so it lives here rather than in an env var, and
+ * NEXT_PUBLIC_FORMSPREE_ENDPOINT can still override it per environment.
  */
-export default function ContactForm() {
-  const [status, setStatus] = useState("");
+const ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xeajgagn";
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+type Status = { kind: "idle" | "sending" | "sent" | "error"; message?: string };
+
+export default function ContactForm() {
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -22,16 +28,49 @@ export default function ContactForm() {
     const message = String(data.get("message") ?? "").trim();
 
     if (!name || !email || !message) {
-      setStatus("Please add your name, email, and a message.");
+      setStatus({ kind: "error", message: "Please add your name, email, and a message." });
       return;
     }
 
-    const body = `From: ${name} (${email})${url ? `\nLink: ${url}` : ""}\n\n${message}`;
-    window.location.href =
-      `mailto:andy@andyquach.com?subject=${encodeURIComponent(`Website enquiry from ${name}`)}` +
-      `&body=${encodeURIComponent(body)}`;
-    setStatus("Opening your email client.");
+    if (!ENDPOINT) {
+      const body = `From: ${name} (${email})${url ? `\nLink: ${url}` : ""}\n\n${message}`;
+      window.location.href =
+        `mailto:andy@andyquach.com?subject=${encodeURIComponent(`Website enquiry from ${name}`)}` +
+        `&body=${encodeURIComponent(body)}`;
+      setStatus({ kind: "sent", message: "Opening your email client." });
+      return;
+    }
+
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+
+      if (res.ok) {
+        form.reset();
+        setStatus({ kind: "sent", message: "Thanks, that's with me. I'll come back to you." });
+        return;
+      }
+
+      const detail = await res.json().catch(() => null);
+      setStatus({
+        kind: "error",
+        message:
+          detail?.errors?.[0]?.message ??
+          "That didn't send. Email andy@andyquach.com directly and it'll reach me.",
+      });
+    } catch {
+      setStatus({
+        kind: "error",
+        message: "That didn't send. Email andy@andyquach.com directly and it'll reach me.",
+      });
+    }
   }
+
+  const sending = status.kind === "sending";
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
@@ -39,27 +78,27 @@ export default function ContactForm() {
 
       <div className="field">
         <label htmlFor="f-name">Name</label>
-        <input id="f-name" name="name" type="text" required />
+        <input id="f-name" name="name" type="text" required disabled={sending} />
       </div>
       <div className="field">
         <label htmlFor="f-email">Email</label>
-        <input id="f-email" name="email" type="email" required />
+        <input id="f-email" name="email" type="email" required disabled={sending} />
       </div>
       <div className="field">
         <label htmlFor="f-url">Website or deck (optional)</label>
-        <input id="f-url" name="url" type="url" placeholder="https://" />
+        <input id="f-url" name="url" type="url" placeholder="https://" disabled={sending} />
       </div>
       <div className="field">
         <label htmlFor="f-message">Message</label>
-        <textarea id="f-message" name="message" rows={5} required />
+        <textarea id="f-message" name="message" rows={5} required disabled={sending} />
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="pill pill-solid">
-          Send message
+        <button type="submit" className="pill pill-solid" disabled={sending}>
+          {sending ? "Sending…" : "Send message"}
         </button>
-        <p className="form-status" role="status">
-          {status}
+        <p className={`form-status${status.kind === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
+          {status.message}
         </p>
       </div>
     </form>
