@@ -123,12 +123,14 @@
     top: 0;
     z-index: 20;
     background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: saturate(150%) blur(10px);
+    /* blur only: saturate() tints the warm paper colour into a visible band
+       at scroll-top, where there is no content behind the header to blur */
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--rule);
   }
   .masthead-inner {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     height: 58px;
