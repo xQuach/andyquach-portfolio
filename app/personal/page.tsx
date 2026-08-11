@@ -52,8 +52,8 @@ export default function PersonalPage() {
             </p>
             <p>
               Academic outcomes have kept improving over the same period. The school’s Attainment 8 score rose across
-              each of the last three years while the national average stayed flat, and roughly 62% of leavers go on to
-              Russell Group universities.
+              each of the last three years while the national average stayed flat, and 75% of leavers go on to
+              top-third universities, against 19% nationally.
             </p>
 
             <Figure caption="Attainment 8 score, Bishop Vesey’s Grammar School. Source: Department for Education, compare school performance. No national data was published for 2020 or 2021, when exams were cancelled.">
@@ -68,7 +68,7 @@ export default function PersonalPage() {
               cta="Read the report →"
             />
 
-            <Figs items={["Ofsted Outstanding", "Attainment 8: 77.1", "England average: 46.1", "~62% Russell Group"]} />
+            <Figs items={["Ofsted Outstanding", "Attainment 8: 77.1", "England average: 46.1", "75% to top-third universities"]} />
           </Story>
 
           <Story
