@@ -3,10 +3,13 @@
 import { useState } from "react";
 
 /**
- * Posts to Formspree, falling back to composing a pre-filled email if the
- * endpoint is ever cleared. The endpoint is not a secret: it ships in the
- * client bundle by design, so it lives here rather than in an env var, and
+ * Posts to Formspree. The endpoint is not a secret: it ships in the client
+ * bundle by design, so it lives here rather than in an env var, and
  * NEXT_PUBLIC_FORMSPREE_ENDPOINT can still override it per environment.
+ *
+ * No email address appears anywhere on the site. Every comparable operator
+ * site routes contact through a form or a booking link instead, and a
+ * plain-text address on a public page only ever gets harvested.
  */
 const ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/xeajgagn";
 
@@ -32,15 +35,6 @@ export default function ContactForm() {
       return;
     }
 
-    if (!ENDPOINT) {
-      const body = `From: ${name} (${email})${url ? `\nLink: ${url}` : ""}\n\n${message}`;
-      window.location.href =
-        `mailto:andy@andyquach.com?subject=${encodeURIComponent(`Website enquiry from ${name}`)}` +
-        `&body=${encodeURIComponent(body)}`;
-      setStatus({ kind: "sent", message: "Opening your email client." });
-      return;
-    }
-
     setStatus({ kind: "sending" });
     try {
       const res = await fetch(ENDPOINT, {
@@ -60,12 +54,12 @@ export default function ContactForm() {
         kind: "error",
         message:
           detail?.errors?.[0]?.message ??
-          "That didn't send. Email andy@andyquach.com directly and it'll reach me.",
+          "That didn't send. Try again, or reach me on LinkedIn.",
       });
     } catch {
       setStatus({
         kind: "error",
-        message: "That didn't send. Email andy@andyquach.com directly and it'll reach me.",
+        message: "That didn't send. Try again, or reach me on LinkedIn.",
       });
     }
   }

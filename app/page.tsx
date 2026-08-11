@@ -49,9 +49,6 @@ export default function Home() {
               <a className="pill" href="https://x.com/AndyWQuach" target="_blank" rel="me noopener">
                 X
               </a>
-              <a className="pill" href="mailto:andy@andyquach.com">
-                Email
-              </a>
             </div>
           </div>
 

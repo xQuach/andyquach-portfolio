@@ -15,7 +15,6 @@ export default function Colophon() {
         <a href="https://x.com/AndyWQuach" target="_blank" rel="me noopener">
           X
         </a>
-        <a href="mailto:andy@andyquach.com">Email</a>
       </nav>
       <span>© {new Date().getFullYear()} Andy Quach · London</span>
     </footer>
