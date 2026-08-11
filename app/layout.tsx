@@ -35,13 +35,33 @@ export const metadata: Metadata = {
 
 const personSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Andy Quach",
-  url: "https://andyquach.com",
-  jobTitle: "Commercial and Product Leader",
-  description,
-  sameAs: ["https://www.linkedin.com/in/awquach/", "https://x.com/AndyWQuach"],
-  knowsAbout: ["Crypto", "Stablecoins", "Payments", "Embedded finance", "Go-to-market", "Market entry"],
+  "@type": "ProfilePage",
+  dateModified: new Date().toISOString().slice(0, 10),
+  mainEntity: {
+    "@type": "Person",
+    name: "Andy Quach",
+    url: "https://andyquach.com",
+    image: "https://andyquach.com/andy.jpg",
+    jobTitle: "Commercial and Product Leader",
+    description,
+    sameAs: ["https://www.linkedin.com/in/awquach/", "https://x.com/AndyWQuach"],
+    worksFor: { "@type": "Organization", name: "Kraken", url: "https://www.kraken.com" },
+    alumniOf: [
+      { "@type": "Organization", name: "YouLend", url: "https://www.youlend.com" },
+      { "@type": "Organization", name: "Oliver Wyman", url: "https://www.oliverwyman.com" },
+    ],
+    knowsAbout: [
+      "Crypto",
+      "Stablecoins",
+      "Payments",
+      "Embedded finance",
+      "Cross-border payments",
+      "Go-to-market strategy",
+      "Market entry",
+      "Pricing strategy",
+    ],
+    address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
