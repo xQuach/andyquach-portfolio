@@ -707,13 +707,6 @@
   .strava-embed {
     margin-top: 1.5rem;
   }
-  .strava-embed iframe {
-    display: block;
-    max-width: 100%;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    background: var(--paper);
-  }
 
   /* ---- contact ---- */
   .contact-inner {
