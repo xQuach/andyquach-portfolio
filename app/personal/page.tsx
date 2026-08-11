@@ -63,7 +63,7 @@ export default function PersonalPage() {
             <PressCard
               href="https://reports.ofsted.gov.uk/provider/23/137988"
               outlet="Ofsted"
-              thumb="Ofsted"
+              logo="/press/ofsted.png"
               headline="Bishop Vesey’s Grammar School: Outstanding, inspected 30 April 2024"
               cta="Read the report →"
             />
@@ -102,7 +102,7 @@ export default function PersonalPage() {
             <PressCard
               href="https://register-of-charities.charitycommission.gov.uk/charity-details/?regid=1183593&subid=0"
               outlet="Charity Commission"
-              thumb="Charity Commission"
+              logo="/press/charity-commission.png"
               headline="Vietnamese Family Partnership (Gia Dinh Viet), registered charity 1183593"
               cta="See the register →"
             />

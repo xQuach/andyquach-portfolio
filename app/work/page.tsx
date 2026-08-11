@@ -62,13 +62,13 @@ export default function WorkPage() {
             <PressCard
               href="https://cryptonews.com/news/kraken-launches-peer-to-peer-crypto-payments-app/"
               outlet="Cryptonews"
-              thumb="Crypto news"
+              logo="/press/cryptonews.svg"
               headline="Kraken Launches Peer-to-Peer Crypto Payments App"
             />
             <PressCard
               href="https://www.fstech.co.uk/fst/Kraken_Launches_Crypto_Debit_Card_For_UK_and_European_Customers.php"
               outlet="FStech"
-              thumb="FStech"
+              logo="/press/fstech.png"
               headline="Kraken launches crypto debit card for UK and European customers"
             />
 
@@ -115,7 +115,7 @@ export default function WorkPage() {
             <PressCard
               href="https://thefintechtimes.com/kraken-secures-emi-licence-from-fca-with-the-uk-on-the-brink-of-mass-crypto-adoption/"
               outlet="The Fintech Times"
-              thumb="The Fintech Times"
+              logo="/press/fintechtimes.jpg"
               headline="Kraken Secures EMI Licence From FCA, With the UK ‘on the Brink of Mass Crypto Adoption’"
             />
 
@@ -161,13 +161,13 @@ export default function WorkPage() {
             <PressCard
               href="https://www.aboutamazon.co.uk/news/small-businesses/amazon-launches-flexible-financing-for-small-and-medium-sized-businesses"
               outlet="Amazon"
-              thumb="About Amazon"
+              logo="/press/amazon.svg"
               headline="Amazon launches flexible financing for small and medium-sized businesses"
             />
             <PressCard
               href="https://ffnews.com/newsarticle/funding/youlend-reaches-370000-businesses-funded-delivering-profitable-growth-built-to-last/"
               outlet="FF News"
-              thumb="FF News"
+              logo="/press/ffnews.webp"
               headline="YouLend Reaches 370,000 Businesses Funded, Delivering Profitable Growth Built to Last"
             />
 
