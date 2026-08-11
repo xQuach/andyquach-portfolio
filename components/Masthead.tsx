@@ -1,0 +1,39 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const NAV = [
+  { href: "/", label: "About" },
+  { href: "/work", label: "Work" },
+  { href: "/personal", label: "Personal" },
+];
+
+export default function Masthead() {
+  const pathname = usePathname();
+
+  return (
+    <header className="masthead">
+      <div className="shell masthead-inner">
+        <Link className="wordmark" href="/">
+          Andy Quach
+        </Link>
+        <nav aria-label="Primary">
+          {NAV.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className={pathname === href ? "current" : undefined}
+              aria-current={pathname === href ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+          <a href="https://cal.com/andy-quach/30min" target="_blank" rel="noopener">
+            Book
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
