@@ -1,8 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import { POSTS, SUBSTACK_URL } from "@/content/writing";
 
 const BOOKING = "https://cal.com/andy-quach/30min";
+
+function postDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 const PERSONAL = [
   {
@@ -97,6 +107,28 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {POSTS.length > 0 && (
+        <section className="shell band" id="writing">
+          <p className="eyebrow">Writing</p>
+          <div className="writing-list">
+            {POSTS.map((post) => (
+              <a className="writing-item" key={post.url} href={post.url} target="_blank" rel="noopener">
+                <span className="writing-date">{postDate(post.date)}</span>
+                <span className="writing-body">
+                  <span className="writing-title">{post.title}</span>
+                  <span className="writing-blurb">{post.blurb}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+          <div className="about-more actions">
+            <a className="pill" href={SUBSTACK_URL} target="_blank" rel="noopener">
+              Subscribe on Substack →
+            </a>
+          </div>
+        </section>
+      )}
 
       <section className="shell band" id="personal">
         <p className="eyebrow">Away from work</p>

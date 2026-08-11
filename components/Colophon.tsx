@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { POSTS, SUBSTACK_URL } from "@/content/writing";
 
 export default function Colophon() {
   return (
@@ -15,6 +16,11 @@ export default function Colophon() {
         <a href="https://x.com/AndyWQuach" target="_blank" rel="me noopener">
           X
         </a>
+        {POSTS.length > 0 && (
+          <a href={SUBSTACK_URL} target="_blank" rel="me noopener">
+            Substack
+          </a>
+        )}
       </nav>
       <span>© {new Date().getFullYear()} Andy Quach · London</span>
     </footer>

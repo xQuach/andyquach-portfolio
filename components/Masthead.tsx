@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { POSTS } from "@/content/writing";
 
 const NAV = [
   { href: "/", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/personal", label: "Personal" },
+  ...(POSTS.length > 0 ? [{ href: "/#writing", label: "Writing" }] : []),
 ];
 
 export default function Masthead() {
