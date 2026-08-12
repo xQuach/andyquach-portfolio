@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s · Andy Quach",
   },
   description,
-  keywords: ["Andy Quach", "Kraken", "YouLend", "crypto", "stablecoins", "payments", "commercial strategy"],
+  keywords: ["Andy Quach", "Kraken", "YouLend", "payments", "stablecoins", "crypto", "commercial strategy"],
   authors: [{ name: "Andy Quach" }],
   alternates: { canonical: "/" },
   openGraph: {

@@ -1,7 +1,7 @@
 # Andy Quach
 
-> Commercial and product leader in crypto and payments. UK Chief Operating Officer at
-> Kraken; previously General Manager for Europe at YouLend, and Oliver Wyman.
+> Commercial and product leader in payments and crypto. Previously UK Chief Operating
+> Officer at Kraken, General Manager for Europe at YouLend, and Oliver Wyman.
 
 andyquach.com is a personal site. Every figure on it traces to a primary source,
 named in the caption beneath the chart it supports.
@@ -12,7 +12,7 @@ named in the caption beneath the chart it supports.
 - [Away from work](https://andyquach.com/personal): school governor, charity chair, endurance training
 
 ## Verifiable facts
-- Runs the UK for Kraken, owning the P&L and the payments strategy under it
+- Ran the UK for Kraken, owning the P&L and the payments strategy under it
 - Launched Krak, a peer-to-peer payments app, into 160+ markets, reaching 150,000 users in six months
 - Kraken's share of GBP-denominated Bitcoin volume against Coinbase rose from ~13% (late 2024) to ~19% (mid-2026), per Bitcoinity
 - Kraken was authorised as an Electronic Money Institution by the FCA in March 2025
