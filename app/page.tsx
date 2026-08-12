@@ -40,7 +40,7 @@ export default function Home() {
         <div className="hero-inner">
           <div className="hero-text">
             <h1 className="hero-name">Andy Quach</h1>
-            <p className="hero-role">Crypto, stablecoins, and payments</p>
+            <p className="hero-role">Payments, stablecoins and crypto</p>
             <p className="hero-line">I build the commercial engines behind payments and crypto businesses.</p>
 
             <div className="logos" aria-label="Previously">
