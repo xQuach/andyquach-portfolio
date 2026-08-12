@@ -5,7 +5,7 @@ import Colophon from "@/components/Colophon";
 import ChartTooltip from "@/components/ChartTooltip";
 
 const description =
-  "Andy Quach is a commercial and product leader in crypto and payments. UK COO at Kraken, previously GM Europe at YouLend and Oliver Wyman.";
+  "Andy Quach is a commercial and product leader in crypto and payments. Previously UK COO at Kraken, GM Europe at YouLend and Oliver Wyman.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://andyquach.com"),
@@ -45,8 +45,8 @@ const personSchema = {
     jobTitle: "Commercial and Product Leader",
     description,
     sameAs: ["https://www.linkedin.com/in/awquach/", "https://x.com/AndyWQuach"],
-    worksFor: { "@type": "Organization", name: "Kraken", url: "https://www.kraken.com" },
     alumniOf: [
+      { "@type": "Organization", name: "Kraken", url: "https://www.kraken.com" },
       { "@type": "Organization", name: "YouLend", url: "https://www.youlend.com" },
       { "@type": "Organization", name: "Oliver Wyman", url: "https://www.oliverwyman.com" },
     ],
