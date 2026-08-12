@@ -82,13 +82,13 @@ export default function Home() {
             financial freedom, and I’ve spent my career building the businesses that do it.
           </p>
           <p>
-            I run the UK for{" "}
+            I ran the UK for{" "}
             <a href="https://www.kraken.com" target="_blank" rel="noopener">
               Kraken
             </a>
-            , a global crypto exchange, owning the P&amp;L and the payments strategy under it. We’ve doubled revenue,
-            taken a peer-to-peer payments app into 160+ markets, and built sterling rails that actually clear with
-            British banks. Before that I ran Europe for{" "}
+            , a global crypto exchange, owning the P&amp;L and the payments strategy under it. We doubled revenue, took a
+            peer-to-peer payments app into 160+ markets, and built sterling rails that actually clear with British
+            banks. Before that I ran Europe for{" "}
             <a href="https://www.youlend.com" target="_blank" rel="noopener">
               YouLend
             </a>
