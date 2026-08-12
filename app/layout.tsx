@@ -5,7 +5,7 @@ import Colophon from "@/components/Colophon";
 import ChartTooltip from "@/components/ChartTooltip";
 
 const description =
-  "Andy Quach is a commercial and product leader in crypto and payments. Previously UK COO at Kraken, GM Europe at YouLend and Oliver Wyman.";
+  "Andy Quach is a commercial and product leader in payments and crypto. Previously UK COO at Kraken, GM Europe at YouLend and Oliver Wyman.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://andyquach.com"),

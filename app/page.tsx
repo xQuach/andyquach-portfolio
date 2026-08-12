@@ -41,7 +41,7 @@ export default function Home() {
           <div className="hero-text">
             <h1 className="hero-name">Andy Quach</h1>
             <p className="hero-role">Crypto, stablecoins, and payments</p>
-            <p className="hero-line">I build the commercial engines behind crypto and payments businesses.</p>
+            <p className="hero-line">I build the commercial engines behind payments and crypto businesses.</p>
 
             <div className="logos" aria-label="Previously">
               <img className="logo-img logo-kraken" src="/logos/kraken.svg" alt="Kraken" />
@@ -78,7 +78,7 @@ export default function Home() {
         <div className="about">
           <h2>Hey, I’m Andy!</h2>
           <p>
-            I’m a commercial and product leader in crypto and payments. I think technology should widen access to
+            I’m a commercial and product leader in payments and crypto. I think technology should widen access to
             financial freedom, and I’ve spent my career building the businesses that do it.
           </p>
           <p>
