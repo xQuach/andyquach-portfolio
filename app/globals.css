@@ -166,68 +166,140 @@
     color: var(--ink);
   }
 
-  /* ---- hero ---- */
+  /* ---- hero ----
+     A dark, full-bleed opener in both colour schemes: dot grid, a soft
+     blue glow, the portrait, and a strip of numbers along the bottom. */
   .hero {
+    --night: #0b1119;
+    --night-ink: #f2f4f7;
+    --night-muted: #9aa5b4;
+    --night-rule: rgba(255, 255, 255, 0.12);
     position: relative;
     isolation: isolate;
-    padding-block: 5.5rem 4rem;
+    overflow: hidden;
+    padding-block: 5rem 0;
+    color: var(--night-muted);
+    background: var(--night);
   }
-  /* Dot-grid backdrop with a soft accent glow behind the portrait. */
   .hero::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -6rem calc(50% - 50vw) 0;
+    inset: 0;
     background:
-      radial-gradient(38rem 26rem at 78% 42%, var(--accent-wash), transparent 70%),
-      radial-gradient(circle, var(--rule-2) 1px, transparent 1.4px) 0 0 / 22px 22px;
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      radial-gradient(40rem 30rem at 82% 30%, rgba(46, 95, 168, 0.45), transparent 70%),
+      radial-gradient(30rem 20rem at 5% 100%, rgba(46, 95, 168, 0.18), transparent 70%),
+      radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1.4px) 0 0 / 22px 22px;
     pointer-events: none;
   }
   .hero-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 20rem;
     align-items: center;
-    gap: 1.75rem;
+    gap: 3rem;
   }
   .hero-text {
     min-width: 0;
   }
-  .avatar {
-    width: 224px;
-    height: 224px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid var(--paper);
-    outline: 1px solid var(--rule-2);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  .hero-kicker {
+    margin: 0 0 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8fb0e4;
+  }
+  .hero-kicker span {
+    margin-inline: 0.35em;
+    opacity: 0.5;
   }
   .hero-name {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1.4rem;
     font-family: var(--serif);
-    font-size: clamp(2.6rem, 7vw, 4rem);
+    font-size: clamp(3rem, 8vw, 5.25rem);
     font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--ink);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--night-ink);
     text-wrap: balance;
   }
-  .hero-role {
-    margin: 0 0 1.6rem;
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
   .hero-line {
-    max-width: var(--measure);
+    max-width: 30rem;
     margin: 0 0 2.25rem;
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     line-height: 1.5;
-    color: var(--ink);
+    color: #d5dae2;
     text-wrap: pretty;
+  }
+  .hero-photo {
+    position: relative;
+    margin: 0;
+    transform: rotate(1.5deg);
+  }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--night-rule);
+  }
+  .hero .pill-solid {
+    color: var(--night);
+    background: var(--night-ink);
+    border-color: var(--night-ink);
+  }
+  .hero .pill-solid:hover {
+    color: var(--night);
+    background: #8fb0e4;
+    border-color: #8fb0e4;
+  }
+  .hero .pill-ghost {
+    color: var(--night-ink);
+    background: transparent;
+    border-color: var(--night-rule);
+  }
+  .hero .pill-ghost:hover {
+    color: var(--night-ink);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* ---- numbers strip ---- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 4.5rem auto 0;
+    border-top: 1px solid var(--night-rule);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 1.6rem 1.25rem 2rem;
+    border-left: 1px solid var(--night-rule);
+  }
+  .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .stat dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--night-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--night-muted);
   }
 
   /* ---- pills ---- */
@@ -271,33 +343,8 @@
   .band {
     padding-block: 0 4.5rem;
   }
-
-  /* Full-bleed tinted band: the section keeps the shell width, the tint
-     runs edge to edge. Alternating tints give the page rhythm and depth. */
-  .band-tint {
-    position: relative;
-    padding-block: 4.5rem;
-    margin-bottom: 4.5rem;
-    background: var(--paper-2);
-    box-shadow: 0 0 0 100vmax var(--paper-2);
-    clip-path: inset(0 -100vmax);
-  }
-  .band-tint::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(50% - 50vw);
-    border-block: 1px solid var(--rule);
-    background-image: linear-gradient(var(--rule) 1px, transparent 1px);
-    background-size: 100% 2.25rem;
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 9rem);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 9rem);
-    pointer-events: none;
-  }
-  .band-tint > * {
-    position: relative;
-  }
-  .band-tint:last-child {
-    margin-bottom: 0;
+  .hero + .band {
+    padding-top: 3.5rem;
   }
 
   /* Numbered section kickers on the home page. */
@@ -413,22 +460,39 @@
   }
   .work-media {
     position: relative;
-    aspect-ratio: 16 / 9;
-    background: var(--ink);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    min-height: 11rem;
+    padding: 1.25rem 1.35rem 1.35rem;
+    overflow: hidden;
+    color: #f2f4f7;
+    background:
+      radial-gradient(18rem 12rem at 100% 0%, rgba(46, 95, 168, 0.55), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 1.5rem,
+      #0b1119;
   }
-  .work-media img {
-    object-fit: cover;
-    filter: saturate(0.85);
+  .work-media-org {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.35rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8fb0e4;
   }
-  .work-media-word {
+  .work-media-value {
     font-family: var(--serif);
-    font-size: 1.9rem;
+    font-size: 3rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--paper);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .work-media-label {
+    font-size: 0.85rem;
+    color: #b7c0cc;
   }
   .work-body {
     display: flex;
@@ -1033,10 +1097,6 @@
     padding: 2.25rem 0 0;
     border-top: 1px solid var(--rule);
   }
-  .band-tint .contact-inner {
-    padding-top: 0;
-    border-top: 0;
-  }
   .contact-copy {
     max-width: 30rem;
   }
@@ -1166,10 +1226,28 @@
   .hero-text {
     order: 2;
   }
-  .avatar {
+  .hero-photo {
     order: 1;
-    width: 136px;
-    height: 136px;
+    width: 11rem;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 3rem;
+  }
+  .stat,
+  .stat:first-child {
+    padding: 1.25rem 1rem 1.4rem 0;
+    border-left: 0;
+  }
+  .stat:nth-child(even) {
+    padding-left: 1rem;
+    border-left: 1px solid var(--night-rule);
+  }
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--night-rule);
+  }
+  .stat dd {
+    font-size: 1.8rem;
   }
   .personal-grid {
     grid-template-columns: 1fr;

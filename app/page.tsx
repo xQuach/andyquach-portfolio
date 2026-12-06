@@ -22,38 +22,48 @@ function isExternal(href: string) {
 export default function Home() {
   return (
     <>
-      <section className="shell hero">
-        <div className="hero-inner">
+      <section className="hero">
+        <div className="shell hero-inner">
           <div className="hero-text">
-            <h1 className="hero-name">{site.name}</h1>
-            <p className="hero-role">
-              {site.focus} · {site.location.city}
+            <p className="hero-kicker">
+              {site.focus} <span aria-hidden="true">/</span> {site.location.city}
             </p>
+            <h1 className="hero-name">{site.name}</h1>
             <p className="hero-line">{site.headline}</p>
 
             <div className="actions">
               <a className="pill pill-solid" href={links.booking} target="_blank" rel="noopener">
                 Book a call
               </a>
-              <a className="pill" href={links.linkedin} target="_blank" rel="me noopener">
+              <a className="pill pill-ghost" href={links.linkedin} target="_blank" rel="me noopener">
                 LinkedIn
               </a>
-              <a className="pill" href={links.x} target="_blank" rel="me noopener">
+              <a className="pill pill-ghost" href={links.x} target="_blank" rel="me noopener">
                 X
               </a>
             </div>
           </div>
 
-          <Image
-            className="avatar"
-            src="/andy.jpg"
-            alt={site.name}
-            width={224}
-            height={224}
-            priority
-            sizes="(max-width: 736px) 136px, 224px"
-          />
+          <figure className="hero-photo">
+            <Image
+              src={site.portrait.src}
+              alt={site.portrait.alt}
+              width={site.portrait.w}
+              height={site.portrait.h}
+              priority
+              sizes="(max-width: 736px) 100vw, 340px"
+            />
+          </figure>
         </div>
+
+        <dl className="shell stats">
+          {site.stats.map((stat) => (
+            <div className="stat" key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="shell band" id="now" aria-labelledby="now-label">
@@ -74,7 +84,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band band-tint" aria-labelledby="work-heading">
+      <section className="shell band" aria-labelledby="work-heading">
         <h2 className="section-title" id="work-heading">
           Selected work
         </h2>
@@ -82,13 +92,9 @@ export default function Home() {
           {site.work.map((item) => (
             <article className="work-card" key={item.org}>
               <div className="work-media">
-                {item.image ? (
-                  <Image src={item.image} alt="" fill sizes="(max-width: 736px) 100vw, 320px" />
-                ) : (
-                  <span className="work-media-word" aria-hidden="true">
-                    {item.org}
-                  </span>
-                )}
+                <span className="work-media-org">{item.org}</span>
+                <span className="work-media-value">{item.stat.value}</span>
+                <span className="work-media-label">{item.stat.label}</span>
               </div>
               <div className="work-body">
                 <span className="work-meta">
@@ -149,7 +155,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band band-tint" aria-labelledby="about-heading">
+      <section className="shell band" aria-labelledby="about-heading">
         <div className="about">
           <h2 id="about-heading">Hey, I’m Andy!</h2>
           <p>
@@ -199,26 +205,7 @@ export default function Home() {
         </section>
       )}
 
-      <section className="shell band" id="personal" aria-labelledby="personal-heading">
-        <h2 className="section-title" id="personal-heading">
-          Away from work
-        </h2>
-        <div className="personal-grid">
-          {site.personal.map((item) => (
-            <div className="personal-item" key={item.label}>
-              <span className="personal-label">{item.label}</span>
-              <p className="personal-text">{item.text}</p>
-            </div>
-          ))}
-        </div>
-        <div className="about-more actions">
-          <Link className="pill" href="/personal">
-            See what I mean →
-          </Link>
-        </div>
-      </section>
-
-      <section className="shell band band-tint" id="contact">
+      <section className="shell band" id="contact">
         <div className="contact-inner">
           <div className="contact-copy">
             <h2>Get in touch</h2>

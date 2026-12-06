@@ -42,6 +42,17 @@ export const site = {
     "Ran the Singapore Half Marathon in December, and training most mornings.",
   ],
 
+  /** Hero portrait. A real photo, not stock. */
+  portrait: { src: "/photos/sf-twin-peaks.jpg", alt: "Andy smiling above San Francisco at Twin Peaks", w: 1200, h: 1500 },
+
+  /** Numbers strip under the hero. Each one must trace to a public source or to `facts`. */
+  stats: [
+    { value: "160+", label: "Markets Krak launched into" },
+    { value: "150k", label: "Krak users in six months" },
+    { value: "13→19%", label: "Kraken share of GBP Bitcoin volume vs Coinbase" },
+    { value: "100%+", label: "YouLend revenue growth, year on year" },
+  ],
+
   /**
    * Cards in "Selected work" on the home page, newest first. Each card links
    * out to coverage. Add LinkedIn posts to `links` as { label: "LinkedIn post", href }.
@@ -52,7 +63,7 @@ export const site = {
       years: "2026 – now",
       title: "Stablecoins",
       text: "Leading the stablecoins product in Singapore, as Airwallex builds stablecoin rails into its global accounts and payouts.",
-      image: null as string | null,
+      stat: { value: "Now", label: "Stablecoin rails for global accounts" },
       links: [
         {
           label: "Why Airwallex is building for stablecoins now",
@@ -66,7 +77,7 @@ export const site = {
       years: "2024 – 2026",
       title: "Krak and Kraken UK",
       text: "COO for the UK. Launched Krak into 160+ markets, won an FCA e-money licence, and took GBP Bitcoin share from 13% to 19%.",
-      image: "/bg/kraken-uk.jpg",
+      stat: { value: "160+", label: "Markets Krak launched into" },
       links: [
         { label: "The full story", source: "andyquach.com", href: "/work" },
         {
@@ -86,7 +97,7 @@ export const site = {
       years: "Until 2024",
       title: "Scaling Europe",
       text: "GM Europe and Head of Commercial. Won Amazon, Stripe and Booking.com, and grew revenue past 100% year on year.",
-      image: "/bg/youlend.jpg",
+      stat: { value: "100%+", label: "Revenue growth, year on year" },
       links: [
         { label: "The full story", source: "andyquach.com", href: "/work" },
         {
@@ -139,7 +150,9 @@ export const site = {
 
   /** Photos for the /personal page. Files live in public/photos. Aim for variety: one per event. */
   photos: [
-    { src: "/photos/hyrox-london-finish.jpg", alt: "Andy in front of a 1:27:19 finish time at Hyrox London", caption: "Finished in 1:27:19", w: 1066, h: 1600 },
+    { src: "/photos/big-sur.jpg", alt: "Andy on a rock above the Big Sur coastline", caption: "Big Sur, California", w: 1600, h: 1067 },
+    { src: "/photos/golden-gate.jpg", alt: "Andy on the Golden Gate Bridge with San Francisco behind", caption: "Golden Gate Bridge", w: 1600, h: 1067 },
+    { src: "/photos/hyrox-london-finish.jpg", alt: "Andy in front of a 1:27:19 finish time at Hyrox London", caption: "Hyrox London, 1:27:19", w: 1066, h: 1600 },
   ],
 
   personal: [

@@ -8,7 +8,6 @@ import { site } from "@/content/site";
 const NAV = [
   { href: "/", label: "About" },
   { href: "/work", label: "Work" },
-  { href: "/personal", label: "Personal" },
   ...(POSTS.length > 0 ? [{ href: "/#writing", label: "Writing" }] : []),
 ];
 

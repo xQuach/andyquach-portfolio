@@ -30,7 +30,6 @@ export default function WorkPage() {
           <Story
             name="Krak"
             org="Kraken · 2024–2026"
-            background="/bg/krak.jpg"
             lede="A peer-to-peer payments app built inside a crypto exchange, launched into more than 160 countries and past 150,000 users in its first six months."
           >
             <h3>The bet</h3>
@@ -78,7 +77,6 @@ export default function WorkPage() {
           <Story
             name="Building Kraken UK"
             org="Kraken · 2024–2026"
-            background="/bg/kraken-uk.jpg"
             lede="Doubling UK revenue, winning an FCA e-money licence, and roughly doubling Kraken’s share of sterling Bitcoin volume against Coinbase."
           >
             <h3>The market</h3>
@@ -125,7 +123,6 @@ export default function WorkPage() {
           <Story
             name="Scaling YouLend across Europe"
             org="YouLend · until 2024"
-            background="/bg/youlend.jpg"
             lede="Winning Amazon, Stripe, and Booking.com, and building the European commercial engine behind a business that has now funded over 370,000 companies."
           >
             <h3>The problem</h3>
