@@ -39,19 +39,10 @@ export const site = {
   now: [
     "Building stablecoin products at Airwallex.",
     "Settling into Singapore after moving from London in September 2026.",
-    "Ran the Singapore Half Marathon in December, and training most mornings.",
   ],
 
   /** Hero portrait. A real photo, not stock. */
-  portrait: { src: "/photos/sf-twin-peaks.jpg", alt: "Andy smiling above San Francisco at Twin Peaks", w: 1200, h: 1500 },
-
-  /** Numbers strip under the hero. Each one must trace to a public source or to `facts`. */
-  stats: [
-    { value: "160+", label: "Markets Krak launched into" },
-    { value: "150k", label: "Krak users in six months" },
-    { value: "13→19%", label: "Kraken share of GBP Bitcoin volume vs Coinbase" },
-    { value: "100%+", label: "YouLend revenue growth, year on year" },
-  ],
+  portrait: { src: "/photos/headshot-studio.jpg", alt: "Studio portrait of Andy Quach", w: 1200, h: 1500 },
 
   /**
    * Cards in "Selected work" on the home page, newest first. Each card links
@@ -63,7 +54,7 @@ export const site = {
       years: "2026 – now",
       title: "Stablecoins",
       text: "Leading the stablecoins product in Singapore, as Airwallex builds stablecoin rails into its global accounts and payouts.",
-      stat: { value: "Now", label: "Stablecoin rails for global accounts" },
+      logo: null as string | null,
       links: [
         {
           label: "Why Airwallex is building for stablecoins now",
@@ -77,9 +68,8 @@ export const site = {
       years: "2024 – 2026",
       title: "Krak and Kraken UK",
       text: "COO for the UK. Launched Krak into 160+ markets, won an FCA e-money licence, and took GBP Bitcoin share from 13% to 19%.",
-      stat: { value: "160+", label: "Markets Krak launched into" },
+      logo: "/logos/kraken.svg",
       links: [
-        { label: "The full story", source: "andyquach.com", href: "/work" },
         {
           label: "Kraken launches peer-to-peer crypto payments app",
           source: "Cryptonews",
@@ -97,9 +87,8 @@ export const site = {
       years: "Until 2024",
       title: "Scaling Europe",
       text: "GM Europe and Head of Commercial. Won Amazon, Stripe and Booking.com, and grew revenue past 100% year on year.",
-      stat: { value: "100%+", label: "Revenue growth, year on year" },
+      logo: "/logos/youlend.svg",
       links: [
-        { label: "The full story", source: "andyquach.com", href: "/work" },
         {
           label: "Amazon launches flexible financing with YouLend",
           source: "Amazon",

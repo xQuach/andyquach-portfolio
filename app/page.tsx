@@ -56,14 +56,6 @@ export default function Home() {
           </figure>
         </div>
 
-        <dl className="shell stats">
-          {site.stats.map((stat) => (
-            <div className="stat" key={stat.label}>
-              <dt>{stat.label}</dt>
-              <dd>{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section className="shell band" id="now" aria-labelledby="now-label">
@@ -92,9 +84,12 @@ export default function Home() {
           {site.work.map((item) => (
             <article className="work-card" key={item.org}>
               <div className="work-media">
-                <span className="work-media-org">{item.org}</span>
-                <span className="work-media-value">{item.stat.value}</span>
-                <span className="work-media-label">{item.stat.label}</span>
+                {item.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="work-logo" src={item.logo} alt={item.org} />
+                ) : (
+                  <span className="work-logo-word">{item.org}</span>
+                )}
               </div>
               <div className="work-body">
                 <span className="work-meta">
