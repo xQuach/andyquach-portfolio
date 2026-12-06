@@ -39,35 +39,110 @@ export const site = {
   now: [
     "Building stablecoin products at Airwallex.",
     "Settling into Singapore after moving from London in September 2026.",
-    "Training for Hyrox, and running or cycling most mornings.",
+    "Ran the Singapore Half Marathon in December, and training most mornings.",
   ],
 
-  /** Cards in "Selected work" on the home page, newest first. */
+  /**
+   * Cards in "Selected work" on the home page, newest first. Each card links
+   * out to coverage. Add LinkedIn posts to `links` as { label: "LinkedIn post", href }.
+   */
   work: [
     {
       org: "Airwallex",
       years: "2026 – now",
       title: "Stablecoins",
-      text: "Leading the stablecoins product in Singapore.",
-      href: "https://www.airwallex.com",
+      text: "Leading the stablecoins product in Singapore, as Airwallex builds stablecoin rails into its global accounts and payouts.",
+      image: null as string | null,
+      links: [
+        {
+          label: "Why Airwallex is building for stablecoins now",
+          source: "Airwallex blog",
+          href: "https://www.airwallex.com/global/blog/why-airwallex-customers-didnt-need-stablecoins-and-why-were-building-for-them-now",
+        },
+      ],
     },
     {
       org: "Kraken",
       years: "2024 – 2026",
       title: "Krak and Kraken UK",
-      text: "Ran the UK. Krak into 160+ markets, an FCA e-money licence, and GBP Bitcoin share up from 13% to 19%.",
-      href: "/work",
+      text: "COO for the UK. Launched Krak into 160+ markets, won an FCA e-money licence, and took GBP Bitcoin share from 13% to 19%.",
+      image: "/bg/kraken-uk.jpg",
+      links: [
+        { label: "The full story", source: "andyquach.com", href: "/work" },
+        {
+          label: "Kraken launches peer-to-peer crypto payments app",
+          source: "Cryptonews",
+          href: "https://cryptonews.com/news/kraken-launches-peer-to-peer-crypto-payments-app/",
+        },
+        {
+          label: "Kraken secures EMI licence from the FCA",
+          source: "The Fintech Times",
+          href: "https://thefintechtimes.com/kraken-secures-emi-licence-from-fca-with-the-uk-on-the-brink-of-mass-crypto-adoption/",
+        },
+      ],
     },
     {
       org: "YouLend",
       years: "Until 2024",
       title: "Scaling Europe",
-      text: "Ran Europe. Won Amazon, Stripe and Booking.com, and grew revenue past 100% year on year.",
-      href: "/work",
+      text: "GM Europe and Head of Commercial. Won Amazon, Stripe and Booking.com, and grew revenue past 100% year on year.",
+      image: "/bg/youlend.jpg",
+      links: [
+        { label: "The full story", source: "andyquach.com", href: "/work" },
+        {
+          label: "Amazon launches flexible financing with YouLend",
+          source: "Amazon",
+          href: "https://www.aboutamazon.co.uk/news/small-businesses/amazon-launches-flexible-financing-for-small-and-medium-sized-businesses",
+        },
+        {
+          label: "YouLend and Plaid lift SME approval rates to 90%",
+          source: "FF News",
+          href: "https://ffnews.com/news/youlend-and-plaid-partnership-boosts-sme-financing-approval-rates-to-90-across-europe",
+        },
+      ],
     },
   ],
 
   earlier: { org: "Oliver Wyman", url: "https://www.oliverwyman.com", text: "diligence and value creation for private equity" },
+
+  /** "In the news" strip on the home page, newest first. */
+  press: [
+    {
+      outlet: "FX News Group",
+      logo: null as string | null,
+      date: "2026-07-29",
+      headline: "Exclusive: Kraken UK COO Andy Quach departs",
+      href: "https://fxnewsgroup.com/forex-news/executives/exclusive-kraken-uk-coo-andy-quach-departs/",
+    },
+    {
+      outlet: "The Fintech Times",
+      logo: "/press/fintechtimes.jpg",
+      date: null,
+      headline: "Kraken secures EMI licence from the FCA",
+      href: "https://thefintechtimes.com/kraken-secures-emi-licence-from-fca-with-the-uk-on-the-brink-of-mass-crypto-adoption/",
+    },
+    {
+      outlet: "FStech",
+      logo: "/press/fstech.png",
+      date: null as string | null,
+      headline: "Kraken launches crypto debit card for UK and European customers",
+      href: "https://www.fstech.co.uk/fst/Kraken_Launches_Crypto_Debit_Card_For_UK_and_European_Customers.php",
+    },
+    {
+      outlet: "FF News",
+      logo: "/press/ffnews.webp",
+      date: "2023-11-16",
+      headline: "YouLend and Plaid partnership boosts SME financing approval rates to 90%",
+      href: "https://ffnews.com/news/youlend-and-plaid-partnership-boosts-sme-financing-approval-rates-to-90-across-europe",
+    },
+  ],
+
+  /** Photo strip in "Away from work". Files live in public/photos. */
+  photos: [
+    { src: "/photos/hyrox-london-run.jpg", alt: "Andy running out of the workout zone at Hyrox London", caption: "Hyrox London", w: 1600, h: 1066 },
+    { src: "/photos/hyrox-london-wallballs.jpg", alt: "Andy doing wall balls at Hyrox London", caption: "Wall balls, the last station", w: 1600, h: 1066 },
+    { src: "/photos/hyrox-london-finish.jpg", alt: "Andy in front of a 1:27:19 finish time at Hyrox London", caption: "Finished in 1:27:19", w: 1066, h: 1600 },
+  ],
 
   personal: [
     {
@@ -75,26 +150,22 @@ export const site = {
       text: "Hyrox, running, and cycling. I train most mornings, and I’m more consistent about it than I am about almost anything else.",
     },
     {
-      label: "Governance",
-      text: "School governor on a full governing board, as link governor for special educational needs and university destinations.",
-    },
-    {
-      label: "Community",
-      text: "Chair of trustees at a London charity supporting the Vietnamese community.",
+      label: "Racing",
+      text: "Hyrox London in 1:27:19, and the Singapore Half Marathon in December 2026.",
     },
   ],
 
   /** Plain-language facts for /llms.txt. Each one should trace to a public source. */
   facts: [
     "Leads the stablecoins product at Airwallex, based in Singapore (since 2026)",
+    "UK COO at Kraken until July 2026, after joining in 2024 as Head of Commercial Strategy UK",
     "Ran the UK for Kraken, owning the P&L and the payments strategy under it",
     "Launched Krak, a peer-to-peer payments app, into 160+ markets, reaching 150,000 users in six months",
     "Kraken's share of GBP-denominated Bitcoin volume against Coinbase rose from ~13% (late 2024) to ~19% (mid-2026), per Bitcoinity",
     "Kraken was authorised as an Electronic Money Institution by the FCA in March 2025",
     "Ran Europe for YouLend, growing revenue past 100% year on year and winning Amazon, Stripe and Booking.com",
     "YouLend group revenue: £67.6m (FY23), £119.0m (FY24), £171.5m (FY25), per audited accounts at Companies House (12576377)",
-    "School governor at Bishop Vesey's Grammar School, link governor for SEND and university destinations",
-    "Chair of trustees, Vietnamese Family Partnership (registered charity 1183593)",
+    "Finished Hyrox London in 1:27:19",
   ],
 };
 

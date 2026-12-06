@@ -79,27 +79,43 @@ export default function Home() {
           Selected work
         </h2>
         <div className="work-grid">
-          {site.work.map((item) => {
-            const external = isExternal(item.href);
-            const body = (
-              <>
+          {site.work.map((item) => (
+            <article className="work-card" key={item.org}>
+              <div className="work-media">
+                {item.image ? (
+                  <Image src={item.image} alt="" fill sizes="(max-width: 736px) 100vw, 320px" />
+                ) : (
+                  <span className="work-media-word" aria-hidden="true">
+                    {item.org}
+                  </span>
+                )}
+              </div>
+              <div className="work-body">
                 <span className="work-meta">
                   {item.org} · {item.years}
                 </span>
-                <span className="work-title">{item.title}</span>
-                <span className="work-text">{item.text}</span>
-              </>
-            );
-            return external ? (
-              <a className="work-card" key={item.org} href={item.href} target="_blank" rel="noopener">
-                {body}
-              </a>
-            ) : (
-              <Link className="work-card" key={item.org} href={item.href}>
-                {body}
-              </Link>
-            );
-          })}
+                <h3 className="work-title">{item.title}</h3>
+                <p className="work-text">{item.text}</p>
+                <ul className="work-links">
+                  {item.links.map((link) => (
+                    <li key={link.href}>
+                      {isExternal(link.href) ? (
+                        <a href={link.href} target="_blank" rel="noopener">
+                          <span className="work-link-source">{link.source}</span>
+                          {link.label} ↗
+                        </a>
+                      ) : (
+                        <Link href={link.href}>
+                          <span className="work-link-source">{link.source}</span>
+                          {link.label} →
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
         <p className="work-earlier">
           Earlier at{" "}
@@ -112,6 +128,24 @@ export default function Home() {
           <Link className="pill" href="/work">
             The full stories →
           </Link>
+        </div>
+      </section>
+
+      <section className="shell band" id="press" aria-labelledby="press-heading">
+        <h2 className="section-title" id="press-heading">
+          In the news
+        </h2>
+        <div className="press-grid">
+          {site.press.map((item) => (
+            <a className="press-tile" key={item.href} href={item.href} target="_blank" rel="noopener">
+              <span className="press-tile-outlet">
+                {item.logo ? <img src={item.logo} alt="" className="press-tile-logo" /> : null}
+                {item.outlet}
+              </span>
+              <span className="press-tile-headline">{item.headline}</span>
+              {item.date ? <span className="press-tile-date">{postDate(item.date)}</span> : null}
+            </a>
+          ))}
         </div>
       </section>
 
@@ -169,6 +203,20 @@ export default function Home() {
         <h2 className="section-title" id="personal-heading">
           Away from work
         </h2>
+        <div className="photo-strip">
+          {site.photos.map((photo) => (
+            <figure className="photo" key={photo.src}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.w}
+                height={photo.h}
+                sizes="(max-width: 736px) 100vw, 320px"
+              />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
         <div className="personal-grid">
           {site.personal.map((item) => (
             <div className="personal-item" key={item.label}>
