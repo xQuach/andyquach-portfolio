@@ -15,7 +15,7 @@ export const site = {
   name: "Andy Quach",
   url: "https://andyquach.com",
 
-  role: "Product Director, Financial Markets & Platform (Interim)",
+  role: "Product Director, Financial Markets & Platform",
   company: { name: "Airwallex", url: "https://www.airwallex.com" },
   location: { city: "Singapore", country: "SG" },
 
@@ -53,7 +53,7 @@ export const site = {
       org: "Airwallex",
       years: "2026 – now",
       title: "Financial Markets & Platform",
-      text: "Product Director (interim). I own the P&L and roadmap for FX, liquidity and stablecoins, and the core banking platform underneath them.",
+      text: "Product Director. I own the P&L and roadmap for FX, liquidity and stablecoins, and the core banking platform underneath them.",
       logo: "/logos/airwallex.svg" as string | null,
       links: [
         {
@@ -157,7 +157,7 @@ export const site = {
 
   /** Plain-language facts for /llms.txt. Each one should trace to a public source. */
   facts: [
-    "Product Director, Financial Markets & Platform (Interim) at Airwallex, Singapore, since October 2026: P&L and roadmap for FX, liquidity, stablecoins and core banking. Joined Airwallex in September 2026 as Associate Director, Product Strategy, owning stablecoin strategy",
+    "Product Director, Financial Markets & Platform at Airwallex, Singapore, since October 2026: P&L and roadmap for FX, liquidity, stablecoins and core banking. Joined Airwallex in September 2026 as Associate Director, Product Strategy, owning stablecoin strategy",
     "UK COO at Kraken until July 2026, after joining in 2024 as Head of Commercial Strategy UK",
     "Ran the UK for Kraken, owning the P&L and the payments strategy under it",
     "Launched Krak, a peer-to-peer payments app, into 160+ markets, reaching 150,000 users in six months",
