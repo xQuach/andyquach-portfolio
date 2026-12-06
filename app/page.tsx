@@ -158,7 +158,7 @@ export default function Home() {
             businesses that do it: payment rails, lending products, and the commercial engines that make them grow.
           </p>
           <p>
-            Today I lead product for financial markets and the financial platform at{" "}
+            Today I run product for financial markets and the platform at{" "}
             <a href={site.company.url} target="_blank" rel="noopener">
               {site.company.name}
             </a>{" "}

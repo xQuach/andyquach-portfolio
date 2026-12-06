@@ -122,7 +122,7 @@ export default function WorkPage() {
 
           <Story
             name="Scaling YouLend across Europe"
-            org="YouLend · until 2024"
+            org="YouLend · 2021–2024"
             lede="Winning Amazon, Stripe, and Booking.com, and building the European commercial engine behind a business that has now funded over 370,000 companies."
           >
             <h3>The problem</h3>

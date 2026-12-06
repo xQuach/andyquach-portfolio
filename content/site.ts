@@ -15,7 +15,7 @@ export const site = {
   name: "Andy Quach",
   url: "https://andyquach.com",
 
-  role: "Product lead, Financial Markets and Financial Platform",
+  role: "Product Director, Financial Markets & Platform (Interim)",
   company: { name: "Airwallex", url: "https://www.airwallex.com" },
   location: { city: "Singapore", country: "SG" },
 
@@ -23,10 +23,10 @@ export const site = {
   focus: "Financial markets, payments and stablecoins",
   /** The one sentence under the name. */
   headline:
-    "I lead product for financial markets and the financial platform at Airwallex. Before that I ran the UK for Kraken and Europe for YouLend.",
+    "I run product for financial markets and the platform at Airwallex: FX, liquidity, stablecoins, and the core banking underneath. Before that I ran the UK for Kraken and Europe for YouLend.",
   /** Meta description, social cards, schema and llms.txt. */
   description:
-    "Andy Quach leads product for financial markets and the financial platform at Airwallex in Singapore, including stablecoins. Previously UK COO at Kraken, GM Europe at YouLend, and Oliver Wyman.",
+    "Andy Quach is Product Director, Financial Markets & Platform at Airwallex in Singapore, covering FX, liquidity, stablecoins and core banking. Previously UK COO at Kraken, GM Europe at YouLend, and Oliver Wyman.",
 
   links: {
     booking: "https://cal.com/andy-quach/30min",
@@ -37,7 +37,7 @@ export const site = {
 
   /** Three short lines on what is true right now. Dated by `updated`. */
   now: [
-    "Building financial markets and platform products at Airwallex, including stablecoins.",
+    "Running product for FX, liquidity, stablecoins and core banking at Airwallex.",
     "Settling into Singapore after moving from London in September 2026.",
   ],
 
@@ -52,8 +52,8 @@ export const site = {
     {
       org: "Airwallex",
       years: "2026 – now",
-      title: "Financial markets and platform",
-      text: "Leading product for financial markets (FX) and the financial platform in Singapore, including the stablecoin rails Airwallex is building into its global accounts and payouts.",
+      title: "Financial Markets & Platform",
+      text: "Product Director (interim). I own the P&L and roadmap for FX, liquidity and stablecoins, and the core banking platform underneath them.",
       logo: "/logos/airwallex.svg" as string | null,
       links: [
         {
@@ -84,7 +84,7 @@ export const site = {
     },
     {
       org: "YouLend",
-      years: "Until 2024",
+      years: "2021 – 2024",
       title: "Scaling Europe",
       text: "GM Europe and Head of Commercial. Won Amazon, Stripe and Booking.com, and grew revenue past 100% year on year.",
       logo: "/logos/youlend.svg",
@@ -157,7 +157,7 @@ export const site = {
 
   /** Plain-language facts for /llms.txt. Each one should trace to a public source. */
   facts: [
-    "Leads product for financial markets and the financial platform at Airwallex, including stablecoins, based in Singapore (since 2026)",
+    "Product Director, Financial Markets & Platform (Interim) at Airwallex, Singapore, since October 2026: P&L and roadmap for FX, liquidity, stablecoins and core banking. Joined Airwallex in September 2026 as Associate Director, Product Strategy, owning stablecoin strategy",
     "UK COO at Kraken until July 2026, after joining in 2024 as Head of Commercial Strategy UK",
     "Ran the UK for Kraken, owning the P&L and the payments strategy under it",
     "Launched Krak, a peer-to-peer payments app, into 160+ markets, reaching 150,000 users in six months",
