@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { POSTS, SUBSTACK_URL } from "@/content/writing";
+import { site } from "@/content/site";
 
 export default function Colophon() {
   return (
@@ -10,10 +11,10 @@ export default function Colophon() {
         <Link href="/personal">Personal</Link>
       </nav>
       <nav aria-label="Social">
-        <a href="https://www.linkedin.com/in/awquach/" target="_blank" rel="me noopener">
+        <a href={site.links.linkedin} target="_blank" rel="me noopener">
           LinkedIn
         </a>
-        <a href="https://x.com/AndyWQuach" target="_blank" rel="me noopener">
+        <a href={site.links.x} target="_blank" rel="me noopener">
           X
         </a>
         {POSTS.length > 0 && (
@@ -22,7 +23,9 @@ export default function Colophon() {
           </a>
         )}
       </nav>
-      <span>© {new Date().getFullYear()} Andy Quach · London</span>
+      <span>
+        © {new Date().getFullYear()} {site.name} · {site.location.city}
+      </span>
     </footer>
   );
 }

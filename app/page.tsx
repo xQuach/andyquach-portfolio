@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { POSTS, SUBSTACK_URL } from "@/content/writing";
+import { site, formatMonthYear } from "@/content/site";
 
-const BOOKING = "https://cal.com/andy-quach/30min";
+const { links } = site;
 
 function postDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
@@ -14,24 +15,9 @@ function postDate(iso: string) {
   });
 }
 
-const PERSONAL = [
-  {
-    label: "Endurance",
-    text: "Hyrox, running, and cycling. I train most mornings, and I’m more consistent about it than I am about almost anything else.",
-  },
-  {
-    label: "Governance",
-    text: "School governor on a full governing board, as link governor for special educational needs and university destinations.",
-  },
-  {
-    label: "Community",
-    text: "Chair of trustees at a London charity supporting the Vietnamese community.",
-  },
-  {
-    label: "Next",
-    text: "Moving from London to Singapore this year, and rebuilding a life in a new market from scratch.",
-  },
-];
+function isExternal(href: string) {
+  return href.startsWith("http");
+}
 
 export default function Home() {
   return (
@@ -39,24 +25,20 @@ export default function Home() {
       <section className="shell hero">
         <div className="hero-inner">
           <div className="hero-text">
-            <h1 className="hero-name">Andy Quach</h1>
-            <p className="hero-role">Payments, stablecoins and crypto</p>
-            <p className="hero-line">I build the commercial engines behind payments and crypto businesses.</p>
-
-            <div className="logos" aria-label="Previously">
-              <img className="logo-img logo-kraken" src="/logos/kraken.svg" alt="Kraken" />
-              <img className="logo-img logo-youlend" src="/logos/youlend.svg" alt="YouLend" />
-              <img className="logo-img logo-ow" src="/logos/oliver-wyman.svg" alt="Oliver Wyman" />
-            </div>
+            <h1 className="hero-name">{site.name}</h1>
+            <p className="hero-role">
+              {site.focus} · {site.location.city}
+            </p>
+            <p className="hero-line">{site.headline}</p>
 
             <div className="actions">
-              <a className="pill pill-solid" href={BOOKING} target="_blank" rel="noopener">
+              <a className="pill pill-solid" href={links.booking} target="_blank" rel="noopener">
                 Book a call
               </a>
-              <a className="pill" href="https://www.linkedin.com/in/awquach/" target="_blank" rel="me noopener">
+              <a className="pill" href={links.linkedin} target="_blank" rel="me noopener">
                 LinkedIn
               </a>
-              <a className="pill" href="https://x.com/AndyWQuach" target="_blank" rel="me noopener">
+              <a className="pill" href={links.x} target="_blank" rel="me noopener">
                 X
               </a>
             </div>
@@ -65,7 +47,7 @@ export default function Home() {
           <Image
             className="avatar"
             src="/andy.jpg"
-            alt="Andy Quach"
+            alt={site.name}
             width={224}
             height={224}
             priority
@@ -74,43 +56,96 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band">
+      <section className="shell band" id="now" aria-labelledby="now-label">
+        <div className="now">
+          <div className="now-head">
+            <p className="eyebrow-plain" id="now-label">
+              Now
+            </p>
+            <p className="now-date">
+              Updated <time dateTime={site.updated}>{formatMonthYear(site.updated)}</time>
+            </p>
+          </div>
+          <ul className="now-list">
+            {site.now.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="shell band" aria-labelledby="work-heading">
+        <h2 className="section-title" id="work-heading">
+          Selected work
+        </h2>
+        <div className="work-grid">
+          {site.work.map((item) => {
+            const external = isExternal(item.href);
+            const body = (
+              <>
+                <span className="work-meta">
+                  {item.org} · {item.years}
+                </span>
+                <span className="work-title">{item.title}</span>
+                <span className="work-text">{item.text}</span>
+              </>
+            );
+            return external ? (
+              <a className="work-card" key={item.org} href={item.href} target="_blank" rel="noopener">
+                {body}
+              </a>
+            ) : (
+              <Link className="work-card" key={item.org} href={item.href}>
+                {body}
+              </Link>
+            );
+          })}
+        </div>
+        <p className="work-earlier">
+          Earlier at{" "}
+          <a href={site.earlier.url} target="_blank" rel="noopener">
+            {site.earlier.org}
+          </a>
+          , on {site.earlier.text}.
+        </p>
+        <div className="about-more actions">
+          <Link className="pill" href="/work">
+            The full stories →
+          </Link>
+        </div>
+      </section>
+
+      <section className="shell band" aria-labelledby="about-heading">
         <div className="about">
-          <h2>Hey, I’m Andy!</h2>
+          <h2 id="about-heading">Hey, I’m Andy!</h2>
           <p>
-            I’m a commercial and product leader in payments and crypto. I think technology should widen access to
-            financial freedom, and I’ve spent my career building the businesses that do it.
+            I think technology should widen access to financial freedom, and I’ve spent my career building the
+            businesses that do it: payment rails, lending products, and the commercial engines that make them grow.
           </p>
           <p>
-            I ran the UK for{" "}
+            Today I lead the stablecoins product at{" "}
+            <a href={site.company.url} target="_blank" rel="noopener">
+              {site.company.name}
+            </a>{" "}
+            in Singapore. Before that I ran the UK for{" "}
             <a href="https://www.kraken.com" target="_blank" rel="noopener">
               Kraken
             </a>
-            , a global crypto exchange, owning the P&amp;L and the payments strategy under it. We doubled revenue, took a
-            peer-to-peer payments app into 160+ markets, and built sterling rails that actually clear with British
-            banks. Before that I ran Europe for{" "}
+            , owning the P&amp;L and the payments strategy under it, and ran Europe for{" "}
             <a href="https://www.youlend.com" target="_blank" rel="noopener">
               YouLend
             </a>
-            , the lending platform behind Amazon and Stripe, growing revenue past 100% year on year. I started at{" "}
-            <a href="https://www.oliverwyman.com" target="_blank" rel="noopener">
-              Oliver Wyman
-            </a>
-            , on diligence and value creation for private equity.
+            , the lending platform behind Amazon and Stripe.
           </p>
           <p>Always glad to compare notes with operators, founders, and investors working on the same problems.</p>
-
-          <div className="about-more actions">
-            <Link className="pill" href="/work">
-              See the work →
-            </Link>
-          </div>
         </div>
       </section>
 
       {POSTS.length > 0 && (
-        <section className="shell band" id="writing">
-          <p className="eyebrow">Writing</p>
+        <section className="shell band" id="writing" aria-labelledby="writing-heading">
+          <h2 className="section-title" id="writing-heading">
+            Writing
+          </h2>
           <div className="writing-list">
             {POSTS.map((post) => (
               <a className="writing-item" key={post.url} href={post.url} target="_blank" rel="noopener">
@@ -130,10 +165,12 @@ export default function Home() {
         </section>
       )}
 
-      <section className="shell band" id="personal">
-        <p className="eyebrow">Away from work</p>
+      <section className="shell band" id="personal" aria-labelledby="personal-heading">
+        <h2 className="section-title" id="personal-heading">
+          Away from work
+        </h2>
         <div className="personal-grid">
-          {PERSONAL.map((item) => (
+          {site.personal.map((item) => (
             <div className="personal-item" key={item.label}>
               <span className="personal-label">{item.label}</span>
               <p className="personal-text">{item.text}</p>
@@ -147,14 +184,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band">
+      <section className="shell band" id="contact">
         <div className="contact-inner">
           <div className="contact-copy">
             <h2>Get in touch</h2>
             <p>Building something at the edge of payments, stablecoins, or crypto? I read everything.</p>
           </div>
           <div className="actions">
-            <a className="pill" href={BOOKING} target="_blank" rel="noopener">
+            <a className="pill" href={links.booking} target="_blank" rel="noopener">
               Book 30 min
             </a>
           </div>

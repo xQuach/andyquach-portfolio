@@ -3,18 +3,18 @@ import "./globals.css";
 import Masthead from "@/components/Masthead";
 import Colophon from "@/components/Colophon";
 import ChartTooltip from "@/components/ChartTooltip";
+import { site } from "@/content/site";
 
-const description =
-  "Andy Quach is a commercial and product leader in payments and crypto. Previously UK COO at Kraken, GM Europe at YouLend and Oliver Wyman.";
+const description = site.description;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://andyquach.com"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Andy Quach",
     template: "%s · Andy Quach",
   },
   description,
-  keywords: ["Andy Quach", "Kraken", "YouLend", "payments", "stablecoins", "crypto", "commercial strategy"],
+  keywords: ["Andy Quach", "Airwallex", "stablecoins", "payments", "crypto", "Kraken", "YouLend", "Singapore"],
   authors: [{ name: "Andy Quach" }],
   alternates: { canonical: "/" },
   openGraph: {
@@ -36,23 +36,24 @@ export const metadata: Metadata = {
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  dateModified: new Date().toISOString().slice(0, 10),
+  dateModified: site.updated,
   mainEntity: {
     "@type": "Person",
     name: "Andy Quach",
     url: "https://andyquach.com",
     image: "https://andyquach.com/andy.jpg",
-    jobTitle: "Commercial and Product Leader",
+    jobTitle: site.role,
+    worksFor: { "@type": "Organization", name: site.company.name, url: site.company.url },
     description,
-    sameAs: ["https://www.linkedin.com/in/awquach/", "https://x.com/AndyWQuach"],
+    sameAs: [site.links.linkedin, site.links.x],
     alumniOf: [
       { "@type": "Organization", name: "Kraken", url: "https://www.kraken.com" },
       { "@type": "Organization", name: "YouLend", url: "https://www.youlend.com" },
       { "@type": "Organization", name: "Oliver Wyman", url: "https://www.oliverwyman.com" },
     ],
     knowsAbout: [
-      "Crypto",
       "Stablecoins",
+      "Crypto",
       "Payments",
       "Embedded finance",
       "Cross-border payments",
@@ -60,7 +61,7 @@ const personSchema = {
       "Market entry",
       "Pricing strategy",
     ],
-    address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+    address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.country },
   },
 };
 
