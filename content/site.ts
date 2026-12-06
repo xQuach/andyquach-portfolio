@@ -15,18 +15,18 @@ export const site = {
   name: "Andy Quach",
   url: "https://andyquach.com",
 
-  role: "Stablecoins product lead",
+  role: "Product lead, Financial Markets and Financial Platform",
   company: { name: "Airwallex", url: "https://www.airwallex.com" },
   location: { city: "Singapore", country: "SG" },
 
   /** Small caps line under the name. */
-  focus: "Stablecoins, payments and crypto",
+  focus: "Financial markets, payments and stablecoins",
   /** The one sentence under the name. */
   headline:
-    "I lead the stablecoins product at Airwallex. Before that I ran the UK for Kraken and Europe for YouLend.",
+    "I lead product for financial markets and the financial platform at Airwallex. Before that I ran the UK for Kraken and Europe for YouLend.",
   /** Meta description, social cards, schema and llms.txt. */
   description:
-    "Andy Quach leads the stablecoins product at Airwallex in Singapore. Previously UK COO at Kraken, GM Europe at YouLend, and Oliver Wyman.",
+    "Andy Quach leads product for financial markets and the financial platform at Airwallex in Singapore, including stablecoins. Previously UK COO at Kraken, GM Europe at YouLend, and Oliver Wyman.",
 
   links: {
     booking: "https://cal.com/andy-quach/30min",
@@ -37,7 +37,7 @@ export const site = {
 
   /** Three short lines on what is true right now. Dated by `updated`. */
   now: [
-    "Building stablecoin products at Airwallex.",
+    "Building financial markets and platform products at Airwallex, including stablecoins.",
     "Settling into Singapore after moving from London in September 2026.",
   ],
 
@@ -52,8 +52,8 @@ export const site = {
     {
       org: "Airwallex",
       years: "2026 – now",
-      title: "Stablecoins",
-      text: "Leading the stablecoins product in Singapore, as Airwallex builds stablecoin rails into its global accounts and payouts.",
+      title: "Financial markets and platform",
+      text: "Leading product for financial markets (FX) and the financial platform in Singapore, including the stablecoin rails Airwallex is building into its global accounts and payouts.",
       logo: null as string | null,
       links: [
         {
@@ -157,7 +157,7 @@ export const site = {
 
   /** Plain-language facts for /llms.txt. Each one should trace to a public source. */
   facts: [
-    "Leads the stablecoins product at Airwallex, based in Singapore (since 2026)",
+    "Leads product for financial markets and the financial platform at Airwallex, including stablecoins, based in Singapore (since 2026)",
     "UK COO at Kraken until July 2026, after joining in 2024 as Head of Commercial Strategy UK",
     "Ran the UK for Kraken, owning the P&L and the payments strategy under it",
     "Launched Krak, a peer-to-peer payments app, into 160+ markets, reaching 150,000 users in six months",

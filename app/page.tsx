@@ -158,7 +158,7 @@ export default function Home() {
             businesses that do it: payment rails, lending products, and the commercial engines that make them grow.
           </p>
           <p>
-            Today I lead the stablecoins product at{" "}
+            Today I lead product for financial markets and the financial platform at{" "}
             <a href={site.company.url} target="_blank" rel="noopener">
               {site.company.name}
             </a>{" "}
@@ -204,7 +204,7 @@ export default function Home() {
         <div className="contact-inner">
           <div className="contact-copy">
             <h2>Get in touch</h2>
-            <p>Building something at the edge of payments, stablecoins, or crypto? I read everything.</p>
+            <p>Building something in financial markets, payments, or stablecoins? I read everything.</p>
           </div>
           <div className="actions">
             <a className="pill" href={links.booking} target="_blank" rel="noopener">

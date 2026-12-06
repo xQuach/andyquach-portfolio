@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s · Andy Quach",
   },
   description,
-  keywords: ["Andy Quach", "Airwallex", "stablecoins", "payments", "crypto", "Kraken", "YouLend", "Singapore"],
+  keywords: ["Andy Quach", "Airwallex", "financial markets", "FX", "financial platform", "stablecoins", "payments", "crypto", "Kraken", "YouLend", "Singapore"],
   authors: [{ name: "Andy Quach" }],
   alternates: { canonical: "/" },
   openGraph: {
@@ -52,6 +52,8 @@ const personSchema = {
       { "@type": "Organization", name: "Oliver Wyman", url: "https://www.oliverwyman.com" },
     ],
     knowsAbout: [
+      "Financial markets",
+      "FX",
       "Stablecoins",
       "Crypto",
       "Payments",
