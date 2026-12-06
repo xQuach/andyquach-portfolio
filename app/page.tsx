@@ -51,7 +51,7 @@ export default function Home() {
               width={site.portrait.w}
               height={site.portrait.h}
               priority
-              sizes="(max-width: 736px) 100vw, 340px"
+              sizes="(max-width: 736px) 160px, 288px"
             />
           </figure>
         </div>

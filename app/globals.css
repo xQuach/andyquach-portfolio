@@ -231,16 +231,22 @@
     color: #d5dae2;
     text-wrap: pretty;
   }
+  /* Circular portrait, as on the original site, with a soft ring on the dark hero. */
   .hero-photo {
     position: relative;
+    justify-self: end;
+    width: 18rem;
     margin: 0;
   }
   .hero-photo img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 14px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--night-rule);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 10px rgba(143, 176, 228, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45);
   }
   .hero .pill-solid {
     color: var(--night);
@@ -1181,7 +1187,8 @@
   }
   .hero-photo {
     order: 1;
-    width: 11rem;
+    justify-self: start;
+    width: 9rem;
   }
   .personal-grid {
     grid-template-columns: 1fr;

@@ -42,7 +42,7 @@ export const site = {
   ],
 
   /** Hero portrait. A real photo, not stock. */
-  portrait: { src: "/photos/headshot.jpg", alt: "Studio portrait of Andy Quach", w: 750, h: 937 },
+  portrait: { src: "/andy.jpg", alt: "Andy Quach", w: 1280, h: 1280 },
 
   /**
    * Cards in "Selected work" on the home page, newest first. Each card links
