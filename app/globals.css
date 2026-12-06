@@ -49,6 +49,7 @@
   }
 
   body {
+    overflow-x: clip;
     background: var(--paper);
     color: var(--ink-2);
     font-family: var(--sans);
@@ -167,7 +168,22 @@
 
   /* ---- hero ---- */
   .hero {
-    padding-block: 5.5rem 3rem;
+    position: relative;
+    isolation: isolate;
+    padding-block: 5.5rem 4rem;
+  }
+  /* Dot-grid backdrop with a soft accent glow behind the portrait. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -6rem calc(50% - 50vw) 0;
+    background:
+      radial-gradient(38rem 26rem at 78% 42%, var(--accent-wash), transparent 70%),
+      radial-gradient(circle, var(--rule-2) 1px, transparent 1.4px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    pointer-events: none;
   }
   .hero-inner {
     display: grid;
@@ -254,6 +270,54 @@
 
   .band {
     padding-block: 0 4.5rem;
+  }
+
+  /* Full-bleed tinted band: the section keeps the shell width, the tint
+     runs edge to edge. Alternating tints give the page rhythm and depth. */
+  .band-tint {
+    position: relative;
+    padding-block: 4.5rem;
+    margin-bottom: 4.5rem;
+    background: var(--paper-2);
+    box-shadow: 0 0 0 100vmax var(--paper-2);
+    clip-path: inset(0 -100vmax);
+  }
+  .band-tint::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    border-block: 1px solid var(--rule);
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+    background-size: 100% 2.25rem;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 9rem);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 9rem);
+    pointer-events: none;
+  }
+  .band-tint > * {
+    position: relative;
+  }
+  .band-tint:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Numbered section kickers on the home page. */
+  main {
+    counter-reset: section;
+  }
+  .section-title,
+  .about h2 {
+    counter-increment: section;
+  }
+  .section-title::before,
+  .about h2::before {
+    content: counter(section, decimal-leading-zero) " \2014";
+    display: block;
+    margin-bottom: 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--accent);
   }
 
   /* ---- about ---- */
@@ -481,6 +545,9 @@
     grid-template-columns: 1.5fr 1.5fr 1fr;
     gap: 0.75rem;
     margin-bottom: 1.75rem;
+  }
+  .photo-strip:has(> :only-child) {
+    grid-template-columns: minmax(0, 20rem);
   }
   .photo {
     margin: 0;
@@ -965,6 +1032,10 @@
     gap: 2rem;
     padding: 2.25rem 0 0;
     border-top: 1px solid var(--rule);
+  }
+  .band-tint .contact-inner {
+    padding-top: 0;
+    border-top: 0;
   }
   .contact-copy {
     max-width: 30rem;

@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band" aria-labelledby="work-heading">
+      <section className="shell band band-tint" aria-labelledby="work-heading">
         <h2 className="section-title" id="work-heading">
           Selected work
         </h2>
@@ -149,7 +149,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band" aria-labelledby="about-heading">
+      <section className="shell band band-tint" aria-labelledby="about-heading">
         <div className="about">
           <h2 id="about-heading">Hey, I’m Andy!</h2>
           <p>
@@ -203,20 +203,6 @@ export default function Home() {
         <h2 className="section-title" id="personal-heading">
           Away from work
         </h2>
-        <div className="photo-strip">
-          {site.photos.map((photo) => (
-            <figure className="photo" key={photo.src}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.w}
-                height={photo.h}
-                sizes="(max-width: 736px) 100vw, 320px"
-              />
-              <figcaption>{photo.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
         <div className="personal-grid">
           {site.personal.map((item) => (
             <div className="personal-item" key={item.label}>
@@ -232,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="shell band" id="contact">
+      <section className="shell band band-tint" id="contact">
         <div className="contact-inner">
           <div className="contact-copy">
             <h2>Get in touch</h2>

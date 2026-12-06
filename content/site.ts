@@ -137,10 +137,8 @@ export const site = {
     },
   ],
 
-  /** Photo strip in "Away from work". Files live in public/photos. */
+  /** Photos for the /personal page. Files live in public/photos. Aim for variety: one per event. */
   photos: [
-    { src: "/photos/hyrox-london-run.jpg", alt: "Andy running out of the workout zone at Hyrox London", caption: "Hyrox London", w: 1600, h: 1066 },
-    { src: "/photos/hyrox-london-wallballs.jpg", alt: "Andy doing wall balls at Hyrox London", caption: "Wall balls, the last station", w: 1600, h: 1066 },
     { src: "/photos/hyrox-london-finish.jpg", alt: "Andy in front of a 1:27:19 finish time at Hyrox London", caption: "Finished in 1:27:19", w: 1066, h: 1600 },
   ],
 
