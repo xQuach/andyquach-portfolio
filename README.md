@@ -1,7 +1,8 @@
 # andyquach.com
 
 Personal site for Andy Quach. Next.js 16 (App Router, fully static), React 19, hand-written CSS in
-`app/globals.css`, deployed by Vercel on every push to `main`. Pull requests get a Vercel preview link.
+`app/globals.css`, deployed by Railway (project "andy-quach-website") on every push to `main`. Pull requests get
+a Railway preview environment.
 
 ## Updating the site
 
