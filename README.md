@@ -1,90 +1,42 @@
-# Andy Quach Portfolio Website
+# andyquach.com
 
-Modern, responsive portfolio website built with Next.js 14, TypeScript, and Tailwind CSS.
+Personal site for Andy Quach. Next.js 16 (App Router, fully static), React 19, hand-written CSS in
+`app/globals.css`, deployed by Vercel on every push to `main`. Pull requests get a Vercel preview link.
 
-## Design Style
+## Updating the site
 
-**Style B: Warm & Professional**
-- Cream/off-white background (#FAF7F0)
-- Warm terracotta accents (#D4745B)
-- Serif headings (Playfair Display), sans-serif body (Inter)
-- Card-based layout with subtle shadows
+Almost every change is an edit to **`content/site.ts`**, which can be done in the GitHub web editor.
 
-## Setup
+| To change | Edit |
+| --- | --- |
+| Role, company, city, headline, meta description | `content/site.ts`: `role`, `company`, `location`, `headline`, `description` |
+| The "Now" box on the home page | `content/site.ts`: `now`, then set `updated` to today |
+| Selected work cards | `content/site.ts`: `work` |
+| Away from work (home) | `content/site.ts`: `personal` |
+| Facts for language models (`/llms.txt`) | `content/site.ts`: `facts` |
+| Writing list | `content/writing.ts`: add a post after publishing it on Substack |
+| Long-form case studies | `app/work/page.tsx`, `app/personal/page.tsx` |
+| Charts | `components/charts/*` (each caption names its source) |
 
-1. Install dependencies:
+The Person schema, sitemap dates, footer and `/llms.txt` are all generated from `content/site.ts`, so
+there is nothing else to keep in step.
+
+**Always bump `updated`** in `content/site.ts` when you review it. The weekly "Content freshness"
+GitHub check fails once that date is more than 120 days old, as a reminder to refresh the Now box.
+
+## Routine
+
+- **Monthly:** review the Now box and role; merge any Dependabot pull requests that pass CI.
+- **Quarterly:** refresh case-study figures (Bitcoinity, Companies House filings) and press links.
+- **On a job or city change:** edit `content/site.ts` and bump `updated`.
+
+## Local development
+
 ```bash
 npm install
-```
-
-2. Add headshot image:
-   - Place your LinkedIn headshot as `public/headshot.jpg`
-   - Recommended size: 400x400px or larger (square)
-
-3. Run development server:
-```bash
-npm run dev
-```
-
-4. Open [http://localhost:3000](http://localhost:3000)
-
-## Build for Production
-
-```bash
+npm run dev      # http://localhost:3000
+npm run lint
 npm run build
-npm start
 ```
 
-## Deploy to Vercel
-
-1. Push to GitHub
-2. Connect GitHub repo to Vercel
-3. Vercel will auto-deploy on every push to main
-4. Configure custom domain (andyquach.com) in Vercel dashboard
-
-## Customization
-
-### Update Content
-Edit component files in `/components`:
-- `Hero.tsx` - Name, title, tagline
-- `About.tsx` - Bio and achievements
-- `Experience.tsx` - Work history
-- `Education.tsx` - Education and volunteering
-- `Contact.tsx` - Contact info and links
-
-### Update Colors
-Edit `tailwind.config.ts` to change color palette:
-- `cream` - Background color
-- `warmGray` - Text color
-- `terracotta` - Accent color
-- `darkBrown` - Headings
-
-### Update Fonts
-Edit `app/layout.tsx` to change fonts (using Google Fonts).
-
-## Project Structure
-
-```
-portfolio-site/
-├── app/
-│   ├── layout.tsx       # Root layout with fonts and metadata
-│   ├── page.tsx         # Home page (combines all sections)
-│   └── globals.css      # Global styles and Tailwind imports
-├── components/
-│   ├── Hero.tsx         # Hero section with photo and CTA
-│   ├── About.tsx        # About section
-│   ├── Experience.tsx   # Work experience cards
-│   ├── Education.tsx    # Education and volunteering
-│   └── Contact.tsx      # Contact section and footer
-├── public/
-│   └── headshot.jpg     # Profile photo (add this)
-└── ...config files
-```
-
-## Next Steps
-
-1. Add your LinkedIn headshot as `public/headshot.jpg`
-2. Review all content and customize as needed
-3. Test locally (`npm run dev`)
-4. Deploy to Vercel
-5. Point andyquach.com to Vercel deployment
+Contact form submissions go to Formspree (`components/ContactForm.tsx`); booking links go to cal.com.
