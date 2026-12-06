@@ -54,7 +54,7 @@ export const site = {
       years: "2026 – now",
       title: "Financial markets and platform",
       text: "Leading product for financial markets (FX) and the financial platform in Singapore, including the stablecoin rails Airwallex is building into its global accounts and payouts.",
-      logo: null as string | null,
+      logo: "/logos/airwallex.svg" as string | null,
       links: [
         {
           label: "Why Airwallex is building for stablecoins now",
