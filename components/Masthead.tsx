@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { POSTS } from "@/content/writing";
+import { site } from "@/content/site";
 
 const NAV = [
   { href: "/", label: "About" },
   { href: "/work", label: "Work" },
-  { href: "/personal", label: "Personal" },
   ...(POSTS.length > 0 ? [{ href: "/#writing", label: "Writing" }] : []),
 ];
 
@@ -31,7 +31,7 @@ export default function Masthead() {
               {label}
             </Link>
           ))}
-          <a href="https://cal.com/andy-quach/30min" target="_blank" rel="noopener">
+          <a href={site.links.booking} target="_blank" rel="noopener">
             Book
           </a>
         </nav>

@@ -22,15 +22,14 @@ export default function WorkPage() {
     <>
       <div className="shell page-head">
         <h1>Work</h1>
-        <p>A few things I’ve built, and what it actually took to get them to hold up.</p>
+        <p>A few things I built before joining Airwallex, and what it actually took to get them to hold up.</p>
       </div>
 
       <div className="shell">
         <div className="projects">
           <Story
             name="Krak"
-            org="Kraken"
-            background="/bg/krak.jpg"
+            org="Kraken · 2024–2026"
             lede="A peer-to-peer payments app built inside a crypto exchange, launched into more than 160 countries and past 150,000 users in its first six months."
           >
             <h3>The bet</h3>
@@ -77,8 +76,7 @@ export default function WorkPage() {
 
           <Story
             name="Building Kraken UK"
-            org="Kraken"
-            background="/bg/kraken-uk.jpg"
+            org="Kraken · 2024–2026"
             lede="Doubling UK revenue, winning an FCA e-money licence, and roughly doubling Kraken’s share of sterling Bitcoin volume against Coinbase."
           >
             <h3>The market</h3>
@@ -124,8 +122,7 @@ export default function WorkPage() {
 
           <Story
             name="Scaling YouLend across Europe"
-            org="YouLend"
-            background="/bg/youlend.jpg"
+            org="YouLend · 2021–2024"
             lede="Winning Amazon, Stripe, and Booking.com, and building the European commercial engine behind a business that has now funded over 370,000 companies."
           >
             <h3>The problem</h3>
