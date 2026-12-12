@@ -10,7 +10,7 @@
 
 export const site = {
   /** ISO date this file was last reviewed. Drives the Now stamp and sitemap. */
-  updated: "2026-12-06",
+  updated: "2026-12-12",
 
   name: "Andy Quach",
   url: "https://andyquach.com",
@@ -39,6 +39,22 @@ export const site = {
   now: [
     "Running product for FX, liquidity, stablecoins and core banking at Airwallex.",
     "Settling into Singapore after moving from London in September 2026.",
+  ],
+
+  /** "What I work on" tiles on the home page: the four areas the role covers. */
+  areas: [
+    { key: "fx", title: "FX", text: "Conversion, pricing and hedging for businesses that pay and get paid across borders." },
+    { key: "liquidity", title: "Liquidity", text: "Funding and treasury that keep money where customers need it, when they need it." },
+    { key: "stablecoins", title: "Stablecoins", text: "Bringing stablecoin rails into a regulated, global payments platform." },
+    { key: "core", title: "Core banking", text: "The ledger and account platform every other product runs on." },
+  ],
+
+  /** Career path in the About section, oldest first. */
+  path: [
+    { org: "Oliver Wyman", role: "Private equity diligence", years: "Early career", place: "London", logo: "/logos/oliver-wyman.svg" },
+    { org: "YouLend", role: "GM Europe & Head of Commercial", years: "2021 – 2024", place: "London", logo: "/logos/youlend.svg" },
+    { org: "Kraken", role: "COO, UK", years: "2024 – 2026", place: "London", logo: "/logos/kraken.svg" },
+    { org: "Airwallex", role: "Product Director, Financial Markets & Platform", years: "2026 – now", place: "Singapore", logo: "/logos/airwallex.svg" },
   ],
 
   /** Hero portrait. A real photo, not stock. */
@@ -108,16 +124,16 @@ export const site = {
   /** "In the news" strip on the home page, newest first. */
   press: [
     {
-      outlet: "FX News Group",
+      outlet: "Cryptonews",
       logo: null as string | null,
-      date: "2026-07-29",
-      headline: "Exclusive: Kraken UK COO Andy Quach departs",
-      href: "https://fxnewsgroup.com/forex-news/executives/exclusive-kraken-uk-coo-andy-quach-departs/",
+      date: null as string | null,
+      headline: "Kraken launches Krak, a peer-to-peer crypto payments app",
+      href: "https://cryptonews.com/news/kraken-launches-peer-to-peer-crypto-payments-app/",
     },
     {
       outlet: "The Fintech Times",
-      logo: "/press/fintechtimes.jpg",
-      date: null,
+      logo: "/press/fintechtimes.jpg" as string | null,
+      date: null as string | null,
       headline: "Kraken secures EMI licence from the FCA",
       href: "https://thefintechtimes.com/kraken-secures-emi-licence-from-fca-with-the-uk-on-the-brink-of-mass-crypto-adoption/",
     },

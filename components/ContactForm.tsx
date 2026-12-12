@@ -70,13 +70,15 @@ export default function ContactForm() {
     <form className="form" onSubmit={onSubmit} noValidate>
       <input className="hp" type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-      <div className="field">
-        <label htmlFor="f-name">Name</label>
-        <input id="f-name" name="name" type="text" required disabled={sending} />
-      </div>
-      <div className="field">
-        <label htmlFor="f-email">Email</label>
-        <input id="f-email" name="email" type="email" required disabled={sending} />
+      <div className="field-row">
+        <div className="field">
+          <label htmlFor="f-name">Name</label>
+          <input id="f-name" name="name" type="text" required disabled={sending} />
+        </div>
+        <div className="field">
+          <label htmlFor="f-email">Email</label>
+          <input id="f-email" name="email" type="email" required disabled={sending} />
+        </div>
       </div>
       <div className="field">
         <label htmlFor="f-url">Website or deck (optional)</label>
