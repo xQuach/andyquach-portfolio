@@ -16,7 +16,8 @@ Last reviewed: ${site.updated}
 ## Pages
 - [About](${site.url}/): current role, positioning, background, contact
 - [Work](${site.url}/work): Krak, Building Kraken UK, Scaling YouLend across Europe
-- [Away from work](${site.url}/personal): school governor, charity chair, endurance training
+- [Now](${site.url}/personal): goals Andy is working toward in public, with status and an update log; endurance training
+- [CV](${site.url}${site.links.cv}): PDF
 
 ## Now
 ${site.now.map((line) => `- ${line}`).join("\n")}

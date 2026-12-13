@@ -36,6 +36,9 @@ export default function Home() {
               <a className="pill pill-solid" href={links.booking} target="_blank" rel="noopener">
                 Book a call
               </a>
+              <a className="pill pill-ghost" href={links.cv} download="Andy Quach CV.pdf">
+                Download CV
+              </a>
               <a className="pill pill-ghost" href={links.linkedin} target="_blank" rel="me noopener">
                 LinkedIn
               </a>
@@ -239,6 +242,9 @@ export default function Home() {
             <div className="actions">
               <a className="pill pill-solid" href={links.booking} target="_blank" rel="noopener">
                 Book 30 min
+              </a>
+              <a className="pill pill-ghost" href={links.cv} download="Andy Quach CV.pdf">
+                Download CV
               </a>
               <a className="pill pill-ghost" href={links.linkedin} target="_blank" rel="me noopener">
                 LinkedIn

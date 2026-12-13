@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/content/site";
 import Story from "@/components/Story";
 import PressCard from "@/components/PressCard";
 import Figure from "@/components/Figure";
@@ -23,6 +24,11 @@ export default function WorkPage() {
       <div className="shell page-head">
         <h1>Work</h1>
         <p>A few things I built before joining Airwallex, and what it actually took to get them to hold up.</p>
+        <div className="actions" style={{ marginTop: "1.5rem" }}>
+          <a className="pill" href={site.links.cv} download="Andy Quach CV.pdf">
+            Download CV
+          </a>
+        </div>
       </div>
 
       <div className="shell">

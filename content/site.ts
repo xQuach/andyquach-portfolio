@@ -10,7 +10,7 @@
 
 export const site = {
   /** ISO date this file was last reviewed. Drives the Now stamp and sitemap. */
-  updated: "2026-12-12",
+  updated: "2026-12-13",
 
   name: "Andy Quach",
   url: "https://andyquach.com",
@@ -33,6 +33,8 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/awquach/",
     x: "https://x.com/AndyWQuach",
     substack: "https://andyquach.substack.com",
+    /** Public CV. Phone number left off on purpose. Replace the PDF to update it. */
+    cv: "/Andy-Quach-CV.pdf",
   },
 
   /** Three short lines on what is true right now. Dated by `updated`. */
