@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { PROJECTS } from "@/content/projects";
 
 export const dynamic = "force-static";
 
@@ -16,7 +17,9 @@ Last reviewed: ${site.updated}
 ## Pages
 - [About](${site.url}/): current role, positioning, background, contact
 - [Work](${site.url}/work): Krak, Building Kraken UK, Scaling YouLend across Europe
-- [Away from work](${site.url}/personal): school governor, charity chair, endurance training
+- [Projects](${site.url}/projects): side projects
+${PROJECTS.map((p) => `- [${p.name} (${p.english})](${site.url}/projects/${p.slug}): ${p.text}`).join("\n")}
+- [Away from work](${site.url}/personal): endurance training
 
 ## Now
 ${site.now.map((line) => `- ${line}`).join("\n")}

@@ -8,6 +8,7 @@ import { site } from "@/content/site";
 const NAV = [
   { href: "/", label: "About" },
   { href: "/work", label: "Work" },
+  { href: "/projects", label: "Projects" },
   ...(POSTS.length > 0 ? [{ href: "/#writing", label: "Writing" }] : []),
 ];
 
@@ -25,7 +26,7 @@ export default function Masthead() {
             <Link
               key={href}
               href={href}
-              className={pathname === href ? "current" : undefined}
+              className={pathname === href || pathname.startsWith(`${href}/`) ? "current" : undefined}
               aria-current={pathname === href ? "page" : undefined}
             >
               {label}

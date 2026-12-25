@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import AreaIcon from "@/components/AreaIcon";
+import ProjectCards from "@/components/ProjectCards";
 import { POSTS, SUBSTACK_URL } from "@/content/writing";
 import { site, formatMonthYear } from "@/content/site";
 
@@ -132,6 +133,13 @@ export default function Home() {
             The full stories →
           </Link>
         </div>
+      </section>
+
+      <section className="shell band" aria-labelledby="projects-heading">
+        <h2 className="section-title" id="projects-heading">
+          Side projects
+        </h2>
+        <ProjectCards />
       </section>
 
       <section className="shell band" id="press" aria-labelledby="press-heading">
