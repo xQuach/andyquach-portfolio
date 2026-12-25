@@ -1570,3 +1570,341 @@
     transition: none !important;
   }
 }
+
+/* ============================================================
+   Side projects. A mustard wall and blue enamel street signs,
+   after Hanoi, on the hero of each project page.
+   ============================================================ */
+:root {
+  --wall: #f3c74f;
+  --wall-ink: #211a08;
+  --card: #fffaf0;
+  --enamel: #1a48a8;
+  --good: #1f6a47;
+  --bad: #a3271b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #3a2e0f;
+    --wall-ink: #f8edd0;
+    --card: #1d1a12;
+    --enamel: #2453b5;
+    --good: #83d3aa;
+    --bad: #ff9d8f;
+  }
+}
+
+@layer components {
+  .sign {
+    display: inline-block;
+    padding: 0.55em 0.9em;
+    font-weight: 700;
+    color: #fff;
+    background: var(--enamel);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 3px var(--enamel), inset 0 0 0 5px #fff;
+  }
+
+  .pj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.1rem;
+  }
+  .pj-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  .pj-card:hover {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-color: var(--accent);
+  }
+  .pj-art {
+    display: grid;
+    place-items: center;
+    padding: 2.4rem 1rem;
+    font-size: 1.35rem;
+    background: var(--wall);
+  }
+  .pj-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem 1.35rem 1.35rem;
+  }
+  .pj-kind {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pj-text {
+    font-size: 0.97rem;
+  }
+  .pj-go {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .pj-hero {
+    padding-block: 3.5rem;
+    color: var(--wall-ink);
+    background: var(--wall);
+  }
+  .pj-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .pj-hero p {
+    max-width: 36rem;
+  }
+  .pj-lede {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+  .pj-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .pj-story {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3.5rem 4.5rem;
+  }
+  .pj-story section {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+  .pj-story section > * {
+    grid-column: 2;
+    max-width: 38rem;
+  }
+  .pj-story h2 {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .pj-story p {
+    margin: 0 0 1rem;
+  }
+  .pj-story li {
+    margin-bottom: 0.7rem;
+  }
+  .pj-story strong {
+    color: var(--ink);
+  }
+
+  /* five-word test */
+  .wt {
+    padding: 1rem;
+    color: var(--wall-ink);
+    background: var(--card);
+    border-radius: 14px;
+  }
+  .wt-card {
+    padding: 1.25rem 1.1rem;
+    color: #fff;
+    background: var(--enamel);
+    border-radius: 8px;
+  }
+  .wt-count {
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+  }
+  .wt-word {
+    margin-bottom: 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .wt-options {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 0.8rem;
+  }
+  .wt button {
+    min-height: 46px;
+    padding: 0.5rem 0.9rem;
+    text-align: left;
+    border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 8px;
+  }
+  .wt button:not([aria-disabled="true"]):hover {
+    border-color: currentColor;
+  }
+  .wt button.is-right {
+    font-weight: 700;
+    color: var(--good);
+    border-color: var(--good);
+  }
+  .wt button.is-wrong {
+    color: var(--bad);
+    border-color: var(--bad);
+    text-decoration: line-through;
+  }
+  .wt button.is-idle {
+    opacity: 0.6;
+  }
+  .wt-foot {
+    min-height: 7.6rem;
+  }
+  .wt-foot p {
+    margin-bottom: 0.7rem;
+    font-size: 0.97rem;
+  }
+  .wt button.wt-next {
+    margin-top: 0.2rem;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    background: var(--enamel);
+    border-color: var(--enamel);
+  }
+  .wt-card + .wt-next {
+    margin-top: 0.8rem;
+  }
+
+  /* pronoun finder */
+  .pf {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 1.6rem;
+    background: var(--card);
+    border-radius: 14px;
+  }
+  .pf-form {
+    display: grid;
+    align-content: start;
+    gap: 1.2rem;
+  }
+  .pf-sex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .pf legend,
+  .pf-who label {
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .pf-who label {
+    display: block;
+  }
+  .pf-sex label {
+    position: relative;
+    display: grid;
+    cursor: pointer;
+  }
+  .pf-sex input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .pf-sex span {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 8px;
+  }
+  .pf-sex input:checked + span {
+    font-weight: 600;
+    color: #fff;
+    background: var(--enamel);
+    border-color: var(--enamel);
+  }
+  .pf-sex input:focus-visible + span,
+  .pf select:focus-visible {
+    outline: 2px solid var(--wall-ink);
+    outline-offset: 2px;
+  }
+  .pf select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 0.7rem;
+    font-size: 1rem;
+    color: inherit;
+    background: var(--card);
+    border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 8px;
+  }
+  .pf-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .pf-pair .sign {
+    padding: 1.2rem 0.6rem 1.35rem;
+    text-align: center;
+  }
+  .pf-pair dt {
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .pf-pair dd {
+    font-size: clamp(2.2rem, 7vw, 3.4rem);
+    line-height: 1.2;
+  }
+  .pf-note {
+    margin-bottom: 1rem;
+  }
+  .pf-phrases li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-block: 0.6rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .pf-phrases li > :first-child {
+    font-weight: 600;
+  }
+
+  @media (max-width: 46rem) {
+    .pj-hero {
+      padding-block: 2.25rem;
+    }
+    .pj-hero-inner,
+    .pf,
+    .pj-story section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .pj-story section {
+      gap: 0.4rem;
+    }
+    .pj-story section > *,
+    .pj-story h2 {
+      grid-area: auto;
+    }
+    .pf {
+      padding: 1rem;
+    }
+    .masthead-inner {
+      gap: 0.75rem;
+    }
+    .masthead nav {
+      gap: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+  }
+}

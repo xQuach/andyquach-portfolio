@@ -8,6 +8,7 @@ export default function Colophon() {
       <nav aria-label="Pages">
         <Link href="/">About</Link>
         <Link href="/work">Work</Link>
+        <Link href="/projects">Projects</Link>
         <Link href="/personal">Personal</Link>
       </nav>
       <nav aria-label="Social">
